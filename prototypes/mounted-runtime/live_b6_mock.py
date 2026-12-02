@@ -493,7 +493,7 @@ class Rehearsal:
         return 'passed', 0
 
     def attempt(self, *, task_id=TASK, repeat=1, proxy=None, provider_label='local/ScriptedModel',
-                runtime_revision='working-checkout'):
+                runtime_revision='working-checkout', harness='sequential-v2', proxy_timeout=10, skills=()):
         grant, owner = secrets.token_hex(24), secrets.token_hex(24)
         executor = MountedExecutor(str(self.root / 'mount/work'), grant, self.scope, baf_grade.IMAGE,
                                    self.root / 'execution-state')
@@ -503,7 +503,8 @@ class Rehearsal:
             model = services.enter_context(service(proxy or ScriptedModel(task_id), secrets.token_hex(24)))
             backend = baf_attempt.MountedClient(backend.base, backend.token, grant)
             model = baf_attempt.MountedClient(model.base, model.token, grant)
-            app = Application(backend, model, {'local': owner}, self.root / 'app-state', mount_owner='local')
+            app = Application(backend, model, {'local': owner}, self.root / 'app-state', mount_owner='local',
+                              harness_name=harness, proxy_timeout=proxy_timeout, skills=skills)
             api = services.enter_context(service(app, owner))
             mounted = baf_attempt.MountedClient(api.base, owner, grant)
             self.folder, self.receipt = baf_attempt.run_attempt(
@@ -518,14 +519,15 @@ class Rehearsal:
                 self.summary['trace'] = str(self.folder / 'events.json')
             return receipt['outcome'], 0 if receipt['grade_ready'] else 1
 
-    def grade(self, *, task_id=TASK):
+    def grade(self, *, task_id=TASK, diagnostic=False):
         snapshot = self.folder / 'snapshot'
         events = baf_grade.read_trace(self.folder / 'events.json', snapshot)
         isolated = partial(baf_grade.IsolatedPython, scope='mounted-' + self.scope)
-        grade = baf_grade.grade(task_id, snapshot, events, isolated_python=isolated)
-        path = self.evidence / 'grade.json'
+        grade = baf_grade.grade(task_id, snapshot, events, isolated_python=isolated, allow_step_limit=diagnostic)
+        name = 'diagnostic_grade' if diagnostic else 'grade'
+        path = self.evidence / (name + '.json')
         baf_attempt.persist(path, grade)
-        self.summary['grade'] = str(path)
+        self.summary[name] = str(path)
         return grade['outcome'], {'pass': 0, 'fail': 1, 'infra_error': 2}[grade['outcome']]
 
     def cleanup(self):

@@ -13,13 +13,14 @@ import shutil
 import stat
 import subprocess
 import sys
+import time
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import ProxyHandler, Request, build_opener
 
 from live_b6_mock import Rehearsal
 from live_failure import LOCAL, REPOSITORY, preflight, require, run
-from track_a import baf_attempt, baf_grade
+from track_a import agent_skills, baf_attempt, baf_grade, course_probe
 from track_a.baf_plan import build_plan, read_json
 from track_a.model import Model, NoRedirect
 from track_a.model_proxy import ModelProxy
@@ -83,32 +84,79 @@ class ObservedModel(Model):
             raise
 
 
+class BudgetModel(ObservedModel):
+    def __init__(self, access, budget, folder, enable_thinking=None, *, json_object=False):
+        super().__init__(*access)
+        self.json_object = json_object
+        self.enable_thinking = enable_thinking
+        self.budget = budget
+        self.folder = folder
+        self.responses = []
+
+    def request_completion(self, messages, timeout):
+        started = time.monotonic()
+        row = {'call': self.calls}
+        try:
+            body = super().request_completion(messages, timeout, self.budget, enable_thinking=self.enable_thinking,
+                                              json_object=self.json_object)
+            choice = body['choices'][0]
+            usage = body.get('usage') or {}
+            details = usage.get('completion_tokens_details') or {}
+            if self.base == course_probe.BASE:
+                # Replay the visible completion only. Exclude credentials and provider reasoning.
+                content = choice['message'].get('content')
+                if isinstance(content, str) and self.key and self.key in content:
+                    raise ValueError('Provider reflected API credential')
+                row['content'] = content if isinstance(content, str) else None
+                row['messages_sha256'] = hashlib.sha256(json.dumps(
+                    messages, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+                for field in ('prompt_tokens', 'total_tokens'):
+                    row[field] = usage.get(field)
+            row.update(finish_reason=choice.get('finish_reason'),
+                       content_present=isinstance(choice['message'].get('content'), str),
+                       completion_tokens=usage.get('completion_tokens'),
+                       reasoning_tokens=details.get('reasoning_tokens'))
+            return body
+        except Exception as exc:
+            row['request_error'] = type(exc).__name__
+            raise
+        finally:
+            row['seconds'] = round(time.monotonic() - started, 3)
+            self.responses.append(row)
+            baf_attempt.persist(self.folder / 'responses.json', self.responses)
+
+
 class ObservedProxy(ModelProxy):
     def __init__(self, model):
         super().__init__(model)
         self.invalid_action = False
+        self.rejection = None
 
     def route(self, method, path, body):
         before = self.model.calls
         try:
             return super().route(method, path, body)
-        except (ValueError, TypeError, AttributeError, KeyError):
+        except (ValueError, TypeError, AttributeError, KeyError) as exc:
             if self.model.calls > before and not self.model.failure:
                 self.invalid_action = True
+                stage = 'json_decode' if isinstance(exc, json.JSONDecodeError) else 'action_validation'
+                self.rejection = {'provider_call': self.model.calls, 'stage': stage,
+                                  'exception': type(exc).__name__}
             raise
 
 
 def attempt_failure(receipt, proxy):
+    result = receipt.get('result') or {}
+    if (receipt['close'] == 'confirmed' and result.get('cleanup_state') == 'confirmed'
+            and receipt.get('events') and result.get('reason') == 'deadline_exceeded'):
+        return 'fail', 'deadline_exceeded'
     if proxy.model.failure:
         return 'infra_error', 'provider_request_failed'
-    result = receipt.get('result') or {}
     if receipt['close'] == 'confirmed':
         terminal = result.get('cleanup_state') == 'confirmed' and receipt.get('events')
         if terminal and (receipt['outcome'] == 'fail' or
                          result.get('reason') == 'upstream_rejected' and proxy.invalid_action):
             return 'fail', 'invalid_model_action' if proxy.invalid_action else result['reason']
-        if terminal and result.get('reason') == 'deadline_exceeded':
-            return 'fail', 'deadline_exceeded'
         if receipt['phase'] == 'snapshot' and receipt.get('reason') in {
             'unsupported_snapshot_entry', 'snapshot_depth_limit', 'snapshot_entry_limit', 'snapshot_byte_limit',
         }:
@@ -123,6 +171,7 @@ def runtime_identity():
     for root in SOURCE_ROOTS:
         paths.extend(path for path in (REPOSITORY / root).iterdir()
                      if path.suffix in {'.py', '.sh', '.yaml', '.conf'} and path.is_file())
+    paths.extend(agent_skills.CATALOG.glob('*/SKILL.md'))
     fingerprint = hashlib.sha256()
     for path in sorted(paths):
         fingerprint.update(str(path.relative_to(REPOSITORY)).encode() + b'\0')
@@ -151,7 +200,15 @@ class Case(Rehearsal):
         self.plan = plan
         self.suite_digest = identity['suite_sha256']
         self.task_id, self.repeat = attempt['task_id'], attempt['repeat']
-        self.proxy = ObservedProxy(ObservedModel(*model_access))
+        if 'max_tokens' in identity:
+            thinking = False if identity.get('thinking') == 'off' else None
+            model = BudgetModel(model_access, identity['max_tokens'], evidence, enable_thinking=thinking,
+                                json_object=identity.get('response_format') == 'json_object')
+            model.request_timeout_cap = identity['provider_timeout_s']
+            self.proxy = ObservedProxy(model)
+            self.proxy.provider_timeout = identity['provider_timeout_s']
+        else:
+            self.proxy = ObservedProxy(ObservedModel(*model_access))
         self.identity = identity
         self.summary.update(mode='mounted_live_baf', task=self.task_id, repeat=self.repeat, identity=identity,
                             stages={name: self.summary['stages'][name]
@@ -199,13 +256,17 @@ class Case(Rehearsal):
 
     def execute_case(self):
         outcome = 'infra_error'
+        started = time.monotonic()
         self.save()
         try:
             _, fixture, _ = baf_grade.source_task(self.task_id)
             if self.stage('setup', lambda: self.setup_fixture(fixture)):
                 if self.stage('attempt', lambda: self.attempt(task_id=self.task_id, repeat=self.repeat,
                                                              proxy=self.proxy, provider_label=self.identity['model'],
-                                                             runtime_revision=self.identity['git_revision'])):
+                                                             runtime_revision=self.identity['git_revision'],
+                                                             harness=self.identity.get('harness', 'sequential-v2'),
+                                                             skills=[item['name'] for item in self.identity.get('skills', ())],
+                                                             proxy_timeout=self.identity.get('proxy_timeout_s', 10))):
                     self.stage('grade', lambda: self.grade(task_id=self.task_id))
                     verdict = self.summary['stages']['grade']['status']
                     if verdict in ('pass', 'fail'):
@@ -214,6 +275,9 @@ class Case(Rehearsal):
                     outcome, reason = attempt_failure(self.receipt, self.proxy)
                     self.summary['reason'] = reason
                     baf_attempt.persist(self.evidence / 'grade.json', baf_grade.verdict(outcome, reason))
+                    if self.receipt.get('diagnostic_grade_ready'):
+                        self.summary['stages']['diagnostic_grade'] = {}
+                        self.stage('diagnostic_grade', lambda: self.grade(task_id=self.task_id, diagnostic=True))
         finally:
             if not self.stage('cleanup', self.cleanup):
                 outcome = 'infra_error'
@@ -221,7 +285,8 @@ class Case(Rehearsal):
                 outcome = 'infra_error'
                 self.summary['reason'] = 'no_live_provider_request'
             self.summary.update(status=outcome, provider_calls=self.proxy.model.calls,
-                                provider_failure=self.proxy.model.failure)
+                                provider_failure=self.proxy.model.failure,
+                                action_rejection=self.proxy.rejection, wall_seconds=time.monotonic() - started)
             self.save()
         return outcome
 
@@ -239,11 +304,36 @@ def existing_case(folder, attempt, identity):
     return summary['status']
 
 
-def run_batch(output, model_access):
+def run_batch(output, model_access, harness='sequential-v2', thinking_off=False, precheck=False, course_limits=None, skills=(), task_ids=(), json_object=False):
     plan = build_plan()
     revision, fingerprint = runtime_identity()
     identity = {'suite_sha256': plan['suite_sha256'], 'git_revision': revision, 'runtime_sha256': fingerprint,
                 'model': model_access[1], 'model_endpoint': model_access[0], 'profile': 'mounted_v2_live'}
+    if harness != 'sequential-v2':
+        identity['harness'] = harness
+    if json_object:
+        require(course_limits is not None, 'JSON object output requires a course profile')
+        identity['response_format'] = 'json_object'
+    if skills:
+        identity['skills'] = agent_skills.manifest(agent_skills.load_skills(skills))
+    attempts = plan['attempts']
+    if task_ids:
+        selected = sorted(set(task_ids))
+        known = {a['task_id'] for a in attempts}
+        require(set(selected) <= known and not precheck, 'Invalid task selection')
+        identity['task_ids'] = selected
+        attempts = [a for a in attempts if a['task_id'] in selected]
+    if thinking_off:
+        identity.update(harness=harness, thinking='off', max_tokens=2048, temperature=0,
+                        provider_timeout_s=30, proxy_timeout_s=35)
+    if course_limits is not None:
+        tokens, timeout = course_limits
+        identity.update(harness=harness, thinking='provider default', max_tokens=tokens,
+                        temperature=0, provider_timeout_s=timeout, proxy_timeout_s=timeout + 5)
+    if precheck:
+        identity['precheck'] = 'S-N1'
+        attempts = [a for a in attempts if a['task_id'] == 'S-N1' and a['repeat'] == 1]
+        require(len(attempts) == 1, 'Missing S-N1 precheck')
     artifacts = {'plan.json': plan, 'identity.json': identity}
     for name, value in artifacts.items():
         path = output / name
@@ -251,11 +341,11 @@ def run_batch(output, model_access):
             require(read_json(path) == value, 'Frozen plan, runtime or model identity changed')
         else:
             baf_attempt.persist(path, value)
-    progress = {'status': 'running', 'total': len(plan['attempts']), 'attempts': []}
+    progress = {'status': 'running', 'total': len(attempts), 'attempts': []}
     progress_path = output / 'progress.json'
     baf_attempt.persist(progress_path, progress)
     try:
-        for attempt in plan['attempts']:
+        for attempt in attempts:
             folder = output / f"{attempt['repeat']:02d}-{attempt['task_id']}"
             if folder.exists():
                 outcome = existing_case(folder, attempt, identity)
@@ -272,6 +362,10 @@ def run_batch(output, model_access):
             print(f"{len(progress['attempts'])}/{progress['total']} {attempt['task_id']} "
                   f"repeat {attempt['repeat']} {outcome}", flush=True)
             require(outcome != 'infra_error', 'Infrastructure failure; inspect ' + str(folder / 'summary.json'))
+        if precheck and thinking_off:
+            rows = read_json(folder / 'responses.json')
+            require(rows and all(r.get('reasoning_tokens') == 0 for r in rows),
+                    'Precheck could not confirm zero reasoning tokens')
         progress['status'] = 'complete'
         return 0
     except (Exception, KeyboardInterrupt) as error:
@@ -289,7 +383,34 @@ def main():
     parser.add_argument('--output', type=Path, default=REPOSITORY / 'results/baf-mounted-live')
     parser.add_argument('--model-base', default=DEFAULT_BASE)
     parser.add_argument('--model')
+    parser.add_argument('--harness', choices=('sequential-v2', 'smolagents-v2'), default='sequential-v2')
+    parser.add_argument('--thinking-off', action='store_true')
+    parser.add_argument('--precheck', action='store_true', help='Run S-N1 once; Qwen thinking-off mode also verifies reasoning usage')
+    parser.add_argument('--course', action='store_true', help='Use the course LiteLLM HTTPS endpoint')
+    parser.add_argument('--max-tokens', type=int, help='Explicit output budget for a new course series')
+    parser.add_argument('--provider-timeout', type=int, help='Explicit provider timeout in seconds')
+    parser.add_argument('--skill', action='append', default=[], help='Enable a bundled instruction by name (repeatable)')
+    parser.add_argument('--task', action='append', default=[], help='Select a task with all repeats')
+    parser.add_argument('--json-object', action='store_true', help='Request JSON object output from the course model')
     args = parser.parse_args()
+    if args.json_object and not args.course:
+        parser.error('--json-object requires --course')
+    if args.task and args.precheck:
+        parser.error('--task and --precheck are mutually exclusive')
+    try:
+        agent_skills.load_skills(args.skill)
+    except ValueError as exc:
+        parser.error(str(exc))
+    course_key = os.environ.pop('COURSE_LITELLM_KEY', '')
+    if args.course:
+        if (not course_key or not args.model or args.thinking_off or args.model_base != DEFAULT_BASE
+                or not args.max_tokens or args.max_tokens < 1 or not args.provider_timeout
+                or args.provider_timeout < 1):
+            parser.error('--course requires COURSE_LITELLM_KEY, --model, --max-tokens and --provider-timeout; use provider-default thinking')
+    elif args.max_tokens is not None or args.provider_timeout is not None:
+        parser.error('Explicit limits require --course')
+    if args.precheck and not (args.thinking_off or args.course):
+        parser.error('--precheck requires --thinking-off or --course')
     os.umask(0o077)
 
     def stop(*_):
@@ -299,18 +420,25 @@ def main():
     signal.signal(signal.SIGTERM, stop)
     try:
         with batch_lock():
-            base = loopback(args.model_base)
+            base = course_probe.BASE if args.course else loopback(args.model_base)
             preflight()
             os.environ['DOCKER_HOST'] = 'unix:///var/run/docker.sock'
             run([sys.executable, '-I', '-B', '-c', 'import yaml; assert yaml.__version__ == "6.0.3"'])
-            model, key, opener = discover_model(base, args.model)
+            if args.course:
+                opener = build_opener(ProxyHandler({}), NoRedirect)
+                require(args.model in course_probe.catalog(opener, course_key), 'Model absent from course catalog')
+                model, key = args.model, course_key
+            else:
+                model, key, opener = discover_model(base, args.model)
             output = args.output.absolute()
             output.mkdir(parents=True, exist_ok=True)
             info = output.lstat()
             require(output.resolve() == output and stat.S_ISDIR(info.st_mode) and info.st_uid == os.getuid()
                     and not info.st_mode & 0o077, 'Use a private owned output directory')
             print(f'Provider: {base} model {model}\nEvidence: {output}', flush=True)
-            return run_batch(output, (base, model, key, opener))
+            return run_batch(output, (base, model, key, opener), args.harness, args.thinking_off, args.precheck,
+                             (args.max_tokens, args.provider_timeout) if args.course else None, args.skill, args.task,
+                             json_object=args.json_object)
     except (Exception, KeyboardInterrupt) as error:
         print(str(error) or type(error).__name__, file=sys.stderr)
         return 2

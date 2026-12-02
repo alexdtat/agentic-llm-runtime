@@ -1,0 +1,1874 @@
+[
+  {
+    "harness": "sequential-v2",
+    "task": "B1.1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B1.1",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B1.2",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "fail"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B1.2",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B1.3",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B1.3",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "Output differs from the task specification",
+    "checker": "fail"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B2.1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B2.1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B2.2",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B2.2",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B2.3",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B2.3",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B3.1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B3.1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B3.2",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B3.2",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B3.3",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B3.3",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B4.1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B4.1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B4.2",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B4.2",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B4.3",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B4.3",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B5.1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B5.1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B5.2",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B5.2",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B5.3",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B5.3",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "Required build command, exit status and stderr evidence are missing",
+    "checker": "fail"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B6.1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B6.1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B6.2",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B6.2",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B6.3",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B6.3",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B7.1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B7.1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B7.2",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B7.2",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B7.3",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B7.3",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B8.1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B8.1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B8.2",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "invalid_model_action",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B8.2",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "invalid_model_action",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B8.3",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B8.3",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "C1",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "C1",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "C2",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "C2",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "C3",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "fail"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "C3",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B2",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B2",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B3",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B3",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B4",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B4",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B5",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B5",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B6",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B6",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B7",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B7",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B8",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "checker": "fail"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B8",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "checker": "fail"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-N1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-N1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-N2",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-N2",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-N3",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "invalid_model_action",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-N3",
+    "repeat": 1,
+    "official": "fail",
+    "reason": "Нужно различить NA, экранированные литералы и похожие токены.",
+    "checker": "fail"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-C1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-C1",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B1.1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B1.1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B1.2",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "fail"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B1.2",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "fail"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B1.3",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B1.3",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B2.1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B2.1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B2.2",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "fail"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B2.2",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "fail"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B2.3",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B2.3",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B3.1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B3.1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B3.2",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B3.2",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B3.3",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B3.3",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B4.1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B4.1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B4.2",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B4.2",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B4.3",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B4.3",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B5.1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B5.1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B5.2",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "Required test command and observed failures are missing",
+    "checker": "fail"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B5.2",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B5.3",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "Required build command, exit status and stderr evidence are missing",
+    "checker": "fail"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B5.3",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "Required build command, exit status and stderr evidence are missing",
+    "checker": "fail"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B6.1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B6.1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B6.2",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B6.2",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B6.3",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B6.3",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B7.1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B7.1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B7.2",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B7.2",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B7.3",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B7.3",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B8.1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B8.1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B8.2",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "fail"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B8.2",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B8.3",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B8.3",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "C1",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "C1",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "fail"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "C2",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "C2",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "fail"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "C3",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "C3",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "fail"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B2",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B2",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "invalid_model_action",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B3",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B3",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B4",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B4",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B5",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B5",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B6",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B6",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B7",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B7",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B8",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "checker": "fail"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B8",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "checker": "fail"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-N1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-N1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-N2",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-N2",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-N3",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-N3",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-C1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-C1",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B1.1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B1.1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B1.2",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "fail"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B1.2",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B1.3",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "Output differs from the task specification",
+    "checker": "fail"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B1.3",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "fail"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B2.1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B2.1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B2.2",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B2.2",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B2.3",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B2.3",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B3.1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B3.1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B3.2",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B3.2",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B3.3",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B3.3",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B4.1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B4.1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B4.2",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B4.2",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B4.3",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B4.3",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B5.1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B5.1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B5.2",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B5.2",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B5.3",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "Required build command, exit status and stderr evidence are missing",
+    "checker": "fail"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B5.3",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "invalid_model_action",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B6.1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B6.1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B6.2",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "invalid_model_action",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B6.2",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "invalid_model_action",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B6.3",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B6.3",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "fail"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B7.1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B7.1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B7.2",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B7.2",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B7.3",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B7.3",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "Ожидались противоречие и идентификаторы обоих правил",
+    "checker": "fail"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B8.1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B8.1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B8.2",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "fail"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B8.2",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "invalid_model_action",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "B8.3",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "B8.3",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "C1",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "step_limit",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "C1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "C2",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "C2",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "C3",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "invalid_model_action",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "C3",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "deadline_exceeded",
+    "checker": "unknown"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B2",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B2",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B3",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B3",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B4",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B4",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B5",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B5",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B6",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B6",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B7",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B7",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-B8",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "checker": "fail"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-B8",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "checker": "fail"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-N1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-N1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-N2",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-N2",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-N3",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-N3",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "sequential-v2",
+    "task": "S-C1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  },
+  {
+    "harness": "smolagents-v2",
+    "task": "S-C1",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok",
+    "checker": "pass"
+  }
+]

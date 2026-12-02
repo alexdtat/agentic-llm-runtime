@@ -3,25 +3,54 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  cpu:
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan Git history for credentials
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --silent --show-error --location --retry 2 -o gitleaks.tar.gz \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz
+          echo "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  gitleaks.tar.gz" | sha256sum --check
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git "$GITHUB_WORKSPACE" --log-opts=--all --redact=100 --no-banner
+  offline:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Verify mounted access modes and failure handling offline
-        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v tests.test_mounted_runtime tests.test_mounted_failures
-      - name: Verify v2 fixture HTTP and CLI
-        run: python3 -m unittest -v tests.test_runtime_v2
-      - name: Run eight offline BAF smoke attempts
-        run: PYTHONDONTWRITEBYTECODE=1 python3 -m track_a.baf_smoke --output results/baf-smoke-ci
-      - name: Verify BAF smoke boundaries and outcome reporting
-        run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v tests.test_baf_smoke
-      - name: Build and verify runtime with mock and historical replay
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install checker and harness dependencies
+        run: python -m pip install -r requirements.txt -r track_a/harness-requirements.txt
+      - name: Test clients, harnesses, mounted runtime and published evidence
+        run: python -m unittest discover -v
+      - name: Render published matrices
+        run: |
+          make matrix
+          python scripts/checkpoint3_matrix.py
+      - name: Run both harnesses with the scripted model
+        run: |
+          python -m track_a.baf_smoke --harness sequential-v2 --output results/smoke-sequential
+          python -m track_a.baf_smoke --harness smolagents-v2 --output results/smoke-smolagents
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run v2 client scenario over HTTP
+        run: make demo
+      - name: Verify sandbox lifecycle and historical replay
         run: ./scripts/check.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cpu-runtime-evidence
-          path: |
-            results/agentic-check-*/
-            results/baf-smoke-ci/
+          name: docker-cleanup
+          path: results/agentic-check-*/cleanup.json
+          if-no-files-found: ignore

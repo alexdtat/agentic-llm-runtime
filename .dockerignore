@@ -6,6 +6,9 @@
 !tests/
 !tests/*.py
 !track_a/
+!track_a/skills/
+!track_a/skills/*/
+!track_a/skills/*/SKILL.md
 !track_a/*.py
 !track_a/*.json
 !track_a/Dockerfile

@@ -4,6 +4,7 @@ from contextlib import contextmanager
 import hashlib
 import ipaddress
 import json
+from track_a.contracts import json_utf8
 import os
 from pathlib import Path
 import re
@@ -59,7 +60,7 @@ class MountedClient(Client):
 
     def exchange(self, method, path, payload, timeout, accept):
         request = Request(self.base + path, method=method,
-                          data=None if payload is None else json.dumps(payload).encode(),
+                          data=None if payload is None else json_utf8(payload),
                           headers={'Authorization': 'Bearer ' + self.token,
                                    'Content-Type': 'application/json', 'Accept': accept})
         try:
@@ -330,7 +331,7 @@ def run_attempt(client, *, plan_path, suite_digest, task_id, repeat, grant, expo
     persist(receipt, evidence)
     sid = rid = None
     events = []
-    terminal = confirmed_snapshot = False
+    terminal = confirmed_snapshot = diagnostic = False
     started = time.monotonic()
     event_path = folder / 'events.json'
     try:
@@ -372,7 +373,10 @@ def run_attempt(client, *, plan_path, suite_digest, task_id, repeat, grant, expo
             if (run['cleanup_state'], session['id'], session['status'], session['active_run']) != (
                     'confirmed', sid, 'open', None):
                 raise AttemptError('stop_or_lease_unconfirmed')
-            if run['status'] != 'completed':
+            diagnostic = run['status'] == 'failed' and run['result']['reason'] == 'step_limit'
+            if diagnostic:
+                evidence.update(outcome='fail', reason='run_not_completed')
+            elif run['status'] != 'completed':
                 if run['result']['reason'] in HARNESS_FAILURES:
                     evidence['outcome'] = 'fail'
                 raise AttemptError('run_not_completed')
@@ -407,7 +411,10 @@ def run_attempt(client, *, plan_path, suite_digest, task_id, repeat, grant, expo
         elif evidence['phase'] == 'session_request':
             evidence['close'] = 'session_id_unknown'
         if confirmed_snapshot and evidence['close'] == 'confirmed':
-            evidence.update(phase='finished', outcome='collected', grade_ready=True)
+            if diagnostic:
+                evidence.update(phase='finished', diagnostic_grade_ready=True)
+            else:
+                evidence.update(phase='finished', outcome='collected', grade_ready=True)
         if event_path.is_file():
             evidence['events'] = {'relative_path': 'events.json', 'count': len(events),
                                   'sha256': hashlib.sha256(event_path.read_bytes()).hexdigest()}

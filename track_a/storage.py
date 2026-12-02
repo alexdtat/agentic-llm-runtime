@@ -1,6 +1,7 @@
 """One-process durable state. Commit intent before launching a side effect."""
 import json
 import sqlite3
+import weakref
 from pathlib import Path
 
 
@@ -9,6 +10,8 @@ class Journal:
         if path != ':memory:':
             Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path, check_same_thread=False)
+        # Journals may outlive a single request while a worker still owns them.
+        weakref.finalize(self, self.db.close)
         if isolated:
             self.db.execute('PRAGMA journal_mode=DELETE')
             self.db.execute('PRAGMA secure_delete=ON')

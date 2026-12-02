@@ -11,7 +11,8 @@ import uuid
 from track_a.client import Client
 from track_a.contracts import fields, fixture_files
 from track_a.http_api import Conflict, key, serve
-from track_a.run_loop import RunError, run_agent
+from track_a.run_loop import RunError
+from track_a import agent_skills, harnesses
 from track_a.storage import SessionJournals
 
 CONFIG = {'model': 'default', 'harness': 'sequential-v2', 'steps': 8,
@@ -19,8 +20,13 @@ CONFIG = {'model': 'default', 'harness': 'sequential-v2', 'steps': 8,
 
 
 class Application:
-    def __init__(self, executor, proxy, owners, root=None, harness=run_agent, *, mount_owner=None):
-        self.executor, self.proxy, self.harness = executor, proxy, harness
+    def __init__(self, executor, proxy, owners, root=None, harness=None, *, mount_owner=None, harness_name=harnesses.BASELINE,
+                 proxy_timeout=10, skills=()):
+        self.executor, self.proxy = executor, proxy
+        self.harness = harness if harness is not None else harnesses.resolve(harness_name)
+        self.harness_name = harness_name
+        self.skills = agent_skills.load_skills(skills)
+        self.proxy_timeout = proxy_timeout
         if not isinstance(owners, dict) or not owners or any(
                 not isinstance(token, str) or not token for token in owners.values()
         ) or len(set(owners.values())) != len(owners):
@@ -41,8 +47,8 @@ class Application:
                      if secrets.compare_digest(token, supplied)), None)
 
     @staticmethod
-    def request(client, path, body):
-        status, value = client.request('POST', path, body, timeout=10)
+    def request(client, path, body, timeout=10):
+        status, value = client.request('POST', path, body, timeout=timeout)
         if status != 200:
             raise RunError('upstream_rejected')
         return value
@@ -129,8 +135,10 @@ class Application:
         rid = uuid.uuid4().hex
         run = dict(id=rid, session_id=session['id'], request_id=body['request_id'], message=message,
                    status='queued', cleanup_state='pending', result=None,
-                   config={**CONFIG, 'execution': self.execution_profile},
+                   config={**CONFIG, 'harness': self.harness_name, 'execution': self.execution_profile},
                    deadline=time.time() + CONFIG['seconds'])
+        if self.skills:
+            run['config']['skills'] = agent_skills.manifest(self.skills)
         session['runs'][rid] = run
         session['active_run'] = rid
         self.event(session, run, 'run.status', status='queued')
@@ -181,6 +189,20 @@ class Application:
                 check_active()
                 self.event(session, run, kind, **payload)
 
+        def generate(messages):
+            check_active()
+            remaining = run['deadline'] - time.time()
+            if remaining <= 0:
+                raise RunError('deadline_exceeded')
+            try:
+                response = self.request(self.proxy, '/generate', {'messages': messages},
+                                        min(self.proxy_timeout, remaining))
+            except (OSError, RunError):
+                check_active()
+                raise
+            check_active()
+            return response
+
         def tool(call):
             with lock:
                 check_active()
@@ -207,8 +229,8 @@ class Application:
                 self.event(session, run, 'run.status', status='running')
                 history = copy.deepcopy(session['history'])
             answer, usage = self.harness(
-                history, run['message'], run['config'],
-                lambda messages: self.request(self.proxy, '/generate', {'messages': messages}),
+                history, run['message'], {**run['config'], 'skill_instructions': self.skills},
+                generate,
                 tool, emit, check_active,
             )
             with lock:
@@ -300,6 +322,8 @@ if __name__ == '__main__':
     app = Application(Client(os.environ['EXECUTOR_URL'], os.environ['EXECUTOR_TOKEN']),
                       Client(os.environ['MODEL_PROXY_URL'], os.environ['MODEL_PROXY_TOKEN']),
                       json.loads(os.environ['OWNER_TOKENS']), os.environ.get('STATE_DIR'),
-                      mount_owner=os.environ.get('MOUNT_OWNER'))
+                      mount_owner=os.environ.get('MOUNT_OWNER'),
+                      harness_name=os.environ.get('RUNTIME_HARNESS', harnesses.BASELINE),
+                      skills=os.environ.get('RUNTIME_SKILLS', '').split())
     app.recover()
     serve(app, int(os.environ.get('PORT', '8080')))

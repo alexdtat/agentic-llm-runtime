@@ -1,0 +1,272 @@
+{
+  "repeat-1/C3": {
+    "outcome": "fail",
+    "pass": false,
+    "reason": "invalid_model_action"
+  },
+  "repeat-1/B6.1": {
+    "outcome": "fail",
+    "pass": false,
+    "reason": "step_limit"
+  },
+  "repeat-1/C2": {
+    "outcome": "fail",
+    "pass": false,
+    "reason": "Ключевые показатели отчёта не совпали"
+  },
+  "regrade-B3.1/before": {
+    "outcome": "infra_error",
+    "pass": false,
+    "reason": "Trusted file checker failed"
+  },
+  "regrade-B3.1/after": {
+    "outcome": "pass",
+    "pass": true,
+    "reason": "ok"
+  },
+  "S-N1/default": [
+    {
+      "max_tokens": 512,
+      "outcome": "fail",
+      "reason": "invalid_model_action",
+      "responses": [
+        {
+          "call": 1,
+          "finish_reason": "stop",
+          "content_present": true,
+          "completion_tokens": 261,
+          "reasoning_tokens": 235,
+          "seconds": 2.069
+        },
+        {
+          "call": 2,
+          "finish_reason": "length",
+          "content_present": false,
+          "completion_tokens": 512,
+          "reasoning_tokens": 512,
+          "seconds": 4.22
+        }
+      ]
+    },
+    {
+      "max_tokens": 2048,
+      "outcome": "fail",
+      "reason": "invalid_model_action",
+      "responses": [
+        {
+          "call": 1,
+          "finish_reason": "stop",
+          "content_present": true,
+          "completion_tokens": 261,
+          "reasoning_tokens": 235,
+          "seconds": 2.039
+        },
+        {
+          "call": 2,
+          "finish_reason": "length",
+          "content_present": false,
+          "completion_tokens": 2048,
+          "reasoning_tokens": 2048,
+          "seconds": 15.712
+        }
+      ]
+    }
+  ],
+  "S-N1/thinking-off": [
+    {
+      "max_tokens": 2048,
+      "outcome": "pass",
+      "reason": null,
+      "responses": [
+        {
+          "call": 1,
+          "finish_reason": "stop",
+          "content_present": true,
+          "completion_tokens": 22,
+          "reasoning_tokens": 0,
+          "seconds": 0.286
+        },
+        {
+          "call": 2,
+          "finish_reason": "stop",
+          "content_present": true,
+          "completion_tokens": 104,
+          "reasoning_tokens": 0,
+          "seconds": 0.872
+        },
+        {
+          "call": 3,
+          "finish_reason": "stop",
+          "content_present": true,
+          "completion_tokens": 81,
+          "reasoning_tokens": 0,
+          "seconds": 0.742
+        },
+        {
+          "call": 4,
+          "finish_reason": "stop",
+          "content_present": true,
+          "completion_tokens": 71,
+          "reasoning_tokens": 0,
+          "seconds": 0.768
+        },
+        {
+          "call": 5,
+          "finish_reason": "stop",
+          "content_present": true,
+          "completion_tokens": 15,
+          "reasoning_tokens": 0,
+          "seconds": 0.525
+        }
+      ]
+    }
+  ],
+  "skill-B6/baseline": [
+    {
+      "task_id": "B6.1",
+      "repeat": 1,
+      "outcome": "fail",
+      "reason": "step_limit"
+    },
+    {
+      "task_id": "B6.2",
+      "repeat": 1,
+      "outcome": "fail",
+      "reason": "context_limit"
+    },
+    {
+      "task_id": "B6.3",
+      "repeat": 1,
+      "outcome": "fail",
+      "reason": "context_limit"
+    },
+    {
+      "task_id": "S-B6",
+      "repeat": 1,
+      "outcome": "fail",
+      "reason": "step_limit"
+    },
+    {
+      "task_id": "B6.1",
+      "repeat": 2,
+      "outcome": "fail",
+      "reason": "step_limit"
+    },
+    {
+      "task_id": "B6.2",
+      "repeat": 2,
+      "outcome": "fail",
+      "reason": "context_limit"
+    },
+    {
+      "task_id": "B6.3",
+      "repeat": 2,
+      "outcome": "fail",
+      "reason": "context_limit"
+    },
+    {
+      "task_id": "S-B6",
+      "repeat": 2,
+      "outcome": "fail",
+      "reason": "step_limit"
+    },
+    {
+      "task_id": "B6.1",
+      "repeat": 3,
+      "outcome": "fail",
+      "reason": "step_limit"
+    },
+    {
+      "task_id": "B6.2",
+      "repeat": 3,
+      "outcome": "fail",
+      "reason": "context_limit"
+    },
+    {
+      "task_id": "B6.3",
+      "repeat": 3,
+      "outcome": "fail",
+      "reason": "context_limit"
+    },
+    {
+      "task_id": "S-B6",
+      "repeat": 3,
+      "outcome": "fail",
+      "reason": "step_limit"
+    }
+  ],
+  "skill-B6/verify-code": [
+    {
+      "task_id": "B6.1",
+      "repeat": 1,
+      "outcome": "fail",
+      "reason": "invalid_model_action"
+    },
+    {
+      "task_id": "B6.2",
+      "repeat": 1,
+      "outcome": "fail",
+      "reason": "invalid_model_action"
+    },
+    {
+      "task_id": "B6.3",
+      "repeat": 1,
+      "outcome": "fail",
+      "reason": "invalid_model_action"
+    },
+    {
+      "task_id": "S-B6",
+      "repeat": 1,
+      "outcome": "fail",
+      "reason": "step_limit"
+    },
+    {
+      "task_id": "B6.1",
+      "repeat": 2,
+      "outcome": "fail",
+      "reason": "invalid_model_action"
+    },
+    {
+      "task_id": "B6.2",
+      "repeat": 2,
+      "outcome": "fail",
+      "reason": "invalid_model_action"
+    },
+    {
+      "task_id": "B6.3",
+      "repeat": 2,
+      "outcome": "fail",
+      "reason": "invalid_model_action"
+    },
+    {
+      "task_id": "S-B6",
+      "repeat": 2,
+      "outcome": "fail",
+      "reason": "step_limit"
+    },
+    {
+      "task_id": "B6.1",
+      "repeat": 3,
+      "outcome": "fail",
+      "reason": "invalid_model_action"
+    },
+    {
+      "task_id": "B6.2",
+      "repeat": 3,
+      "outcome": "fail",
+      "reason": "invalid_model_action"
+    },
+    {
+      "task_id": "B6.3",
+      "repeat": 3,
+      "outcome": "fail",
+      "reason": "invalid_model_action"
+    },
+    {
+      "task_id": "S-B6",
+      "repeat": 3,
+      "outcome": "fail",
+      "reason": "step_limit"
+    }
+  ]
+}

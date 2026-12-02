@@ -9,6 +9,8 @@ from vision_client import parse_object
 
 
 class ModelProxy:
+    provider_timeout = 10
+
     def __init__(self, model):
         self.model = model
 
@@ -31,7 +33,7 @@ class ModelProxy:
                 raise TypeError('Invalid model message')
         if self.model.backend == 'mock':
             return 200, model_response(self.mock(messages), None)
-        content, usage = self.model.generate(messages, 10)
+        content, usage = self.model.generate(messages, self.provider_timeout)
         return 200, model_response(parse_object(content), usage)
 
     @staticmethod

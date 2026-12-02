@@ -7,3 +7,13 @@ sources/
 *.pub
 .private/
 /results/baf-mounted-live/
+# Raw runs contain provider replies, workspace paths and local service logs.
+# Previously published evidence remains tracked. New public extracts live in docs/.
+/results/*
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+/.aws/
+/.codex/

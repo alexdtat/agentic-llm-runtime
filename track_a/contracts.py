@@ -1,4 +1,5 @@
 """Shared v2 wire validation for model actions and execution tools."""
+import json
 import base64
 from pathlib import PurePosixPath
 
@@ -71,3 +72,8 @@ def model_response(action, usage):
         if len({call['id'] for call in calls}) != len(calls):
             raise TypeError('Duplicate tool call ID')
     return {'action': action, 'usage': usage or None}
+
+
+def json_utf8(value):
+    """Encode JSON for transport and for measuring the harness context budget."""
+    return json.dumps(value, ensure_ascii=False).encode("utf-8", errors="backslashreplace")

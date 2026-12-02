@@ -1,5 +1,6 @@
 """Build a bounded model context and run the sequential model/tool loop."""
 import json
+from track_a.contracts import json_utf8
 
 from track_a.contracts import model_response
 
@@ -13,13 +14,20 @@ class RunError(RuntimeError):
     pass
 
 
+def initial_messages(history, message, config):
+    prompt = SYSTEM
+    for skill in config.get('skill_instructions', ()):
+        prompt += f'\n\nWorkflow instructions ({skill.name}):\n{skill.text}'
+    return [{'role': 'system', 'content': prompt}, *history, {'role': 'user', 'content': message}]
+
+
 def run_agent(history, message, config, generate, execute, emit, check_active):
-    messages = [{'role': 'system', 'content': SYSTEM}, *history, {'role': 'user', 'content': message}]
+    messages = initial_messages(history, message, config)
     tool_ids = set()
     usage = []
     for step in range(config['steps']):
         check_active()
-        if len(json.dumps(messages).encode()) > config['context_bytes']:
+        if len(json_utf8(messages)) > config['context_bytes']:
             raise RunError('context_limit')
         emit('model.started', step=step)
         response = generate(messages)
@@ -31,11 +39,11 @@ def run_agent(history, message, config, generate, execute, emit, check_active):
             return action['answer'], usage
         if tool_ids.intersection(call['id'] for call in action['calls']):
             raise RunError('duplicate_tool_call_id')
-        messages.append({'role': 'assistant', 'content': json.dumps(action)})
+        messages.append({'role': 'assistant', 'content': json.dumps(action, ensure_ascii=False)})
         observations = []
         for call in action['calls']:
             check_active()
             tool_ids.add(call['id'])
             observations.append({'id': call['id'], 'result': execute(call)})
-        messages.append({'role': 'user', 'content': 'Tool observations: ' + json.dumps(observations)})
+        messages.append({'role': 'user', 'content': 'Tool observations: ' + json.dumps(observations, ensure_ascii=False)})
     raise RunError('step_limit')

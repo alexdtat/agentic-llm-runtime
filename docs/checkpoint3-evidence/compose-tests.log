@@ -1,0 +1,19 @@
+test_auth_error_is_reported_without_token (tests.test_runtime_cli.RuntimeCliTests.test_auth_error_is_reported_without_token) ... ok
+test_command_is_forwarded_as_argv_without_host_shell (tests.test_runtime_cli.RuntimeCliTests.test_command_is_forwarded_as_argv_without_host_shell) ... ok
+test_watch_prints_each_event_once_and_command_failure_is_failure (tests.test_runtime_cli.RuntimeCliTests.test_watch_prints_each_event_once_and_command_failure_is_failure) ... ok
+test_durable_idempotency_after_interruption_and_no_reexecution (tests.test_runtime_state.ExecutorTests.test_durable_idempotency_after_interruption_and_no_reexecution) ... ok
+test_failed_removal_is_not_reported_as_closed_or_cancelled (tests.test_runtime_state.ExecutorTests.test_failed_removal_is_not_reported_as_closed_or_cancelled) ... ok
+test_cancel_during_model_call_prevents_late_tool_execution (tests.test_runtime_state.TaskTests.test_cancel_during_model_call_prevents_late_tool_execution) ... ok
+test_b5_answer_without_tool_rejected (tests.test_baf_checkers.BafCheckers.test_b5_answer_without_tool_rejected) ... ok
+test_five_positive_and_negative_outputs (tests.test_baf_checkers.BafCheckers.test_five_positive_and_negative_outputs) ... ok
+test_fixture_tampering_rejected (tests.test_baf_checkers.BafCheckers.test_fixture_tampering_rejected) ... ok
+test_baf_v1_replay_preserves_original_protocol (tests.test_runtime_integration.RuntimeIntegration.test_baf_v1_replay_preserves_original_protocol) ... ok
+test_descendants_timeout_and_cancel (tests.test_runtime_integration.RuntimeIntegration.test_descendants_timeout_and_cancel) ... ok
+test_input_auth_idempotency_and_command_errors (tests.test_runtime_integration.RuntimeIntegration.test_input_auth_idempotency_and_command_errors) ... ok
+test_isolation_network_secrets_and_disk_limit (tests.test_runtime_integration.RuntimeIntegration.test_isolation_network_secrets_and_disk_limit) ... ok
+test_server_agent_and_task_cancellation (tests.test_runtime_integration.RuntimeIntegration.test_server_agent_and_task_cancellation) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 23.489s
+
+OK

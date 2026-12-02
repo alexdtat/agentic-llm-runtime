@@ -219,7 +219,7 @@ class IsolatedPython:
                     raise RuntimeError('Isolated container cleanup was not confirmed')
 
 
-def paired_tools(events):
+def paired_tools(events, *, allow_step_limit=False):
     if not isinstance(events, list) or not 1 <= len(events) <= 512:
         raise ValueError('Expected one bounded v2 trace')
     session, run = events[0]['session_id'], events[0]['run_id']
@@ -255,7 +255,8 @@ def paired_tools(events):
     if (events[0]['type'] != 'run.status' or events[0]['payload']['status'] != 'queued'
             or events[-1]['type'] != 'run.result' or end['cleanup_state'] != 'confirmed'):
         raise ValueError('Expected an entire run trace with confirmed cleanup')
-    if end['status'] != 'completed':
+    diagnostic = allow_step_limit and end['status'] == 'failed' and end.get('reason') == 'step_limit'
+    if end['status'] != 'completed' and not diagnostic:
         if end.get('reason') in {'step_limit', 'context_limit', 'duplicate_tool_call_id'}:
             raise SubmissionError('Attempt ended at its model or harness limit')
         raise ValueError('Attempt did not complete successfully')
@@ -351,10 +352,11 @@ def grade_snapshot(task, fixture, checker, snapshot, events, paired, *, isolated
                            isolated_python=isolated_python or IsolatedPython)
 
 
-def grade(task_id, snapshot, events, *, isolated_python=None):
+def grade(task_id, snapshot, events, *, isolated_python=None, allow_step_limit=False):
     try:
         task, fixture, checker = source_task(task_id)
-        return grade_snapshot(task, fixture, checker, snapshot, events, paired_tools(events),
+        return grade_snapshot(task, fixture, checker, snapshot, events,
+                              paired_tools(events, allow_step_limit=allow_step_limit),
                               isolated_python=isolated_python)
     except SubmissionError as error:
         return verdict('fail', str(error))

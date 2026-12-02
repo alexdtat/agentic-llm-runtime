@@ -18,6 +18,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class Model:
+    request_timeout_cap = 20
+
     def __init__(self, *, opener=None):
         self.backend = os.environ.get('MODEL_BACKEND', 'mock')
         if self.backend not in {'mock', 'openai-compatible'}:
@@ -45,21 +47,30 @@ class Model:
         content, usage = self.generate(messages, timeout)
         return parse_object(content), content, usage
 
-    def generate(self, messages, timeout):
-        payload = {'model': self.name, 'messages': messages, 'max_tokens': 512, 'temperature': 0}
+    def request_completion(self, messages, timeout, max_tokens=512, *, enable_thinking=None, json_object=False):
+        payload = {'model': self.name, 'messages': messages, 'max_tokens': max_tokens, 'temperature': 0}
+        if json_object:
+            payload['response_format'] = {'type': 'json_object'}
+        if enable_thinking is not None:
+            payload['chat_template_kwargs'] = {'enable_thinking': enable_thinking}
         headers = {'Content-Type': 'application/json'}
         if self.key:
             headers['Authorization'] = 'Bearer ' + self.key
         request = urllib.request.Request(self.base + '/chat/completions',
                                          data=json.dumps(payload).encode(), headers=headers)
         opener = self.opener or urllib.request.build_opener(NoRedirect)
-        with opener.open(request, timeout=min(20, timeout)) as response:
+        with opener.open(request, timeout=min(self.request_timeout_cap, timeout)) as response:
             raw = response.read(2 * 1024 * 1024 + 1)
         if len(raw) > 2 * 1024 * 1024:
             raise ValueError('Model response exceeds limit')
-        body = json.loads(raw)
+        return json.loads(raw)
+
+    def generate(self, messages, timeout):
+        body = self.request_completion(messages, timeout)
         content = body['choices'][0]['message']['content']
-        usage = body.get('usage', {})
+        usage = body.get('usage') or {}
+        if not isinstance(usage, dict):
+            raise ValueError('Invalid completion usage')
         usage = {k: v for k, v in usage.items()
                  if k in {'prompt_tokens', 'completion_tokens', 'total_tokens'} and type(v) is int}
         return content, usage

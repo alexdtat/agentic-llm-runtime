@@ -1,0 +1,56 @@
+[
+  {
+    "configuration": "baseline-512",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok"
+  },
+  {
+    "configuration": "baseline-512",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "invalid_model_action"
+  },
+  {
+    "configuration": "baseline-512",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "invalid_model_action"
+  },
+  {
+    "configuration": "budget-2048",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok"
+  },
+  {
+    "configuration": "budget-2048",
+    "repeat": 2,
+    "official": "pass",
+    "reason": "ok"
+  },
+  {
+    "configuration": "budget-2048",
+    "repeat": 3,
+    "official": "pass",
+    "reason": "ok"
+  },
+  {
+    "configuration": "recovery-512",
+    "repeat": 1,
+    "official": "pass",
+    "reason": "ok"
+  },
+  {
+    "configuration": "recovery-512",
+    "repeat": 2,
+    "official": "fail",
+    "reason": "invalid_model_action"
+  },
+  {
+    "configuration": "recovery-512",
+    "repeat": 3,
+    "official": "fail",
+    "reason": "deadline_exceeded"
+  }
+]

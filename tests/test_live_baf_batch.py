@@ -86,3 +86,30 @@ class LiveBatchTests(unittest.TestCase):
             self.assertEqual(progress['attempts'], [{**tasks[0], 'outcome': 'fail'}])
             self.assertEqual(progress['status'], 'stopped')
             case.assert_not_called()
+
+    def test_course_precheck_uses_explicit_limits_without_qwen_template_options(self):
+        impl = self.impl
+        opener = Mock()
+        opener.open.return_value = io.BytesIO(b'{"choices":[{"message":{"content":"{}"}}],"usage":{}}')
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            case = impl.Case(folder, io.StringIO(),
+                             dict(suite_sha256='fixture', thinking='provider default', max_tokens=777,
+                                  provider_timeout_s=21), folder / 'plan.json', dict(task_id='S-N1', repeat=1),
+                             (impl.course_probe.BASE, 'course-demo', 'synthetic', opener))
+            case.proxy.model.generate([], case.proxy.provider_timeout)
+            request = opener.open.call_args.args[0]
+            self.assertEqual(opener.open.call_args.kwargs['timeout'], 21)
+            self.assertEqual(request.full_url, impl.course_probe.BASE + '/chat/completions')
+            self.assertEqual(json.loads(request.data), dict(model='course-demo', messages=[],
+                                                            max_tokens=777, temperature=0))
+            self.assertNotIn('synthetic', (folder / 'responses.json').read_text())
+
+            case.identity['response_format'] = 'json_object'
+            opener.open.return_value = io.BytesIO(b'{"choices":[{"message":{"content":"{}"}}]}')
+            enabled = impl.Case(folder, io.StringIO(), case.identity, folder / 'plan.json',
+                                dict(task_id='S-N1', repeat=1),
+                                (impl.course_probe.BASE, 'course-demo', 'synthetic', opener))
+            enabled.proxy.model.generate([], enabled.proxy.provider_timeout)
+            self.assertEqual(json.loads(opener.open.call_args.args[0].data),
+                             {**json.loads(request.data), 'response_format': {'type': 'json_object'}})

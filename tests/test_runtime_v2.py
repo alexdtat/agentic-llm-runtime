@@ -49,6 +49,57 @@ class RuntimeV2Tests(unittest.TestCase):
     def session(self):
         return self.client.v2('POST', '', {'request_id': 'session', 'files': {}})['id']
 
+    def test_slow_model_exhausts_run_deadline_before_client_wait(self):
+        import time
+        from unittest.mock import patch
+        from track_a.application import CONFIG
+
+        timeouts = []
+        def delayed_request(method, path, body, timeout):
+            timeouts.append(timeout)
+            time.sleep(timeout + .02)
+            raise TimeoutError()
+
+        sid = self.session()
+        with patch.dict(CONFIG, seconds=.3), patch.object(self.model, 'request', side_effect=delayed_request):
+            run = self.client.v2('POST', f'/{sid}/runs', {'request_id': 'slow', 'message': 'read'})
+            result = self.client.wait_run(sid, run['id'], timeout=2)['result']
+        self.assertEqual((result['reason'], result['cleanup_state']), ('deadline_exceeded', 'confirmed'))
+        self.assertEqual(len(timeouts), 1)
+        self.assertLessEqual(timeouts[0], .3)
+        _, events = self.client.events(sid, 0)
+        self.assertEqual(events[-1]['type'], 'run.result')
+        self.assertFalse(any(e['type'] == 'tool.started' for e in events))
+
+    def test_unicode_request_fits_both_proxy_clients(self):
+        from track_a.baf_attempt import MountedClient
+        from unittest.mock import patch
+        messages = [{"role": "user", "content": "я" * 6000}]
+        payload = {"messages": messages}
+        self.assertGreater(len(json.dumps(payload).encode()), 16384)
+        clients = (self.model, MountedClient(self.model.base, "model", "file-grant"))
+        with patch.object(self.proxy, "mock", return_value={"answer": "ok"}) as model:
+            for client in clients:
+                with self.subTest(client=type(client).__name__):
+                    self.assertEqual(client.request("POST", "/generate", payload)[0], 200)
+                    model.assert_called_with(messages)
+                    self.assertEqual(client.request("POST", "/generate", {
+                        "messages": [{"role": "user", "content": "я" * 9000}]})[0], 413)
+
+    def test_configured_skill_is_recorded_and_reaches_the_proxy(self):
+        from unittest.mock import patch
+        from track_a import agent_skills
+        skills = agent_skills.load_skills(['verify-code'])
+        app = Application(self.executor, self.model, {'a': 'alice'}, skills=['verify-code'])
+        client = self.service(app, 'alice')
+        sid = client.v2('POST', '', {'request_id': 'skilled', 'files': {}})['id']
+        with patch.object(self.proxy, 'mock', wraps=self.proxy.mock) as model:
+            run = client.v2('POST', f'/{sid}/runs', {'request_id': 'r', 'message': 'test'})
+            self.assertEqual(client.wait_run(sid, run['id'])['result']['status'], 'completed')
+            self.assertIn(skills[0].text, model.call_args.args[0][0]['content'])
+        self.assertEqual(run['config']['skills'], agent_skills.manifest(skills))
+        client.v2('POST', f'/{sid}/close', {})
+
     def test_cli_history_replay_and_close(self):
         sid = self.cli('fixture-new', '--request-id', 'session')
         self.assertEqual(sid, self.session())

@@ -1,0 +1,24 @@
+{
+  "smolagents-v2": {
+    "mode": "synthetic_mock_fixture",
+    "quality_evaluation": false,
+    "repetitions": 1,
+    "counts": {
+      "pass": 8,
+      "fail": 0,
+      "infra_error": 0
+    },
+    "outcome": "pass"
+  },
+  "sequential-v2": {
+    "mode": "synthetic_mock_fixture",
+    "quality_evaluation": false,
+    "repetitions": 1,
+    "counts": {
+      "pass": 8,
+      "fail": 0,
+      "infra_error": 0
+    },
+    "outcome": "pass"
+  }
+}

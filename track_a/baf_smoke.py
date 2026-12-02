@@ -147,7 +147,7 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')
 
 
-def run_case(entry, output, model_factory=ScriptedModel):
+def run_case(entry, output, model_factory=ScriptedModel, *, harness='sequential-v2'):
     aid = uuid.uuid4().hex
     folder = output / aid
     folder.mkdir()
@@ -159,7 +159,7 @@ def run_case(entry, output, model_factory=ScriptedModel):
     try:
         task, initial = load_task(entry)
         app = Application(LocalClient(executor), LocalClient(model_factory(task['id'])),
-                          {'smoke': 'local-smoke'})
+                          {'smoke': 'local-smoke'}, harness_name=harness)
         client = LocalClient(app, 'smoke')
         sid = client.v2('POST', '', {'request_id': aid, 'files': initial})['id']
         evidence['session_id'] = sid
@@ -202,16 +202,16 @@ def run_case(entry, output, model_factory=ScriptedModel):
     return evidence
 
 
-def run_suite(output):
+def run_suite(output, harness='sequential-v2'):
     evidence_root = Path(output) / uuid.uuid4().hex
     evidence_root.mkdir(parents=True)
-    summary = {'mode': MODE, 'quality_evaluation': False, 'repetitions': 1}
+    summary = {'mode': MODE, 'quality_evaluation': False, 'repetitions': 1, 'harness': harness}
     try:
         entries = read_catalog()
     except (OSError, ValueError, KeyError, TypeError) as exc:
         summary.update(outcome='infra_error', reason='catalog_' + type(exc).__name__, attempts=[])
     else:
-        attempts = [run_case(entry, evidence_root) for entry in entries]
+        attempts = [run_case(entry, evidence_root, harness=harness) for entry in entries]
         summary['attempts'] = [{'task': attempt['task'], 'id': attempt['id'], 'outcome': attempt['outcome'],
                                 'evidence': f"{attempt['id']}/attempt.json"} for attempt in attempts]
         counts = {status: sum(attempt['outcome'] == status for attempt in attempts)
@@ -225,8 +225,9 @@ def run_suite(output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True, help='Parent directory for unique evidence runs')
+    parser.add_argument('--harness', choices=('sequential-v2', 'smolagents-v2'), default='sequential-v2')
     args = parser.parse_args()
-    output, summary = run_suite(args.output)
+    output, summary = run_suite(args.output, args.harness)
     print(json.dumps({'evidence': str(output / 'summary.json'), **summary}, ensure_ascii=False))
     return {'pass': 0, 'fail': 1, 'infra_error': 2}[summary['outcome']]
 

@@ -1,5 +1,6 @@
 """Headless test client; a desktop UI is still to be implemented."""
 import json
+from track_a.contracts import json_utf8
 import time
 import urllib.error
 import urllib.request
@@ -10,7 +11,7 @@ class Client:
 
     def request(self,method,path,payload=None,timeout=20):
         request=urllib.request.Request(self.base+path,method=method,
-            data=None if payload is None else json.dumps(payload).encode(),
+            data=None if payload is None else json_utf8(payload),
             headers={'Authorization':'Bearer '+self.token,'Content-Type':'application/json'})
         try:
             with urllib.request.urlopen(request,timeout=timeout) as response:return response.status,json.load(response)

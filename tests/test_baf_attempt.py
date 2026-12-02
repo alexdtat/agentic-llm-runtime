@@ -188,6 +188,27 @@ class BafAttemptTests(unittest.TestCase):
                 self.assertTrue((folder / 'events.json').exists())
                 (self.export / 'answer.txt').unlink()
 
+    def test_step_limit_keeps_official_failure_and_can_grade_artifact(self):
+        original = MountedAPI.wait_run
+        def step_limit(api, *args, **kwargs):
+            api.result.update(status='failed', reason='step_limit', answer=None, usage=None)
+            run = original(api, *args, **kwargs)
+            for event in api.trace:
+                if event['type'] == 'tool.result':
+                    event['payload']['result'].update(stdout='', stderr='', error_kind=None)
+            return run
+
+        with patch.object(MountedAPI, 'wait_run', step_limit):
+            api, folder, receipt = self.attempt()
+        self.assertEqual(receipt['outcome'], 'fail')
+        self.assertFalse(receipt['grade_ready'])
+        self.assertTrue(receipt['diagnostic_grade_ready'])
+        snapshot = folder / 'snapshot'
+        self.assertEqual(grade('B1.1', snapshot, api.trace)['outcome'], 'fail')
+        self.assertEqual(grade('B1.1', snapshot, api.trace, allow_step_limit=True)['outcome'], 'pass')
+        (snapshot / 'answer.txt').write_text('999')
+        self.assertEqual(grade('B1.1', snapshot, api.trace, allow_step_limit=True)['outcome'], 'fail')
+
     def test_timeout_cancels_and_closes_once_without_snapshot(self):
         api, folder, result = self.attempt('timeout')
         self.assertEqual(result['reason'], 'TimeoutError')
