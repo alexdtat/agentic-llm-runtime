@@ -15,12 +15,17 @@ cleanup() {
   compose --profile test down -v --remove-orphans --timeout 25
 }
 trap cleanup EXIT INT TERM
-compose --profile test build
-compose up -d --wait gateway
+if [ "${1:-}" = --offline ]; then
+  set -- --no-build --pull never
+else
+  compose --profile test build
+  set --
+fi
+compose up "$@" -d --wait gateway
 compose run --name "$COMPOSE_PROJECT_NAME-checks" --no-deps checks
 compose run --rm --no-deps checks python3 -m track_a.restart_check prepare
 compose kill -s SIGKILL gateway executor
-compose up -d --wait gateway
+compose up "$@" -d --wait gateway
 compose run --rm --no-deps checks python3 -m track_a.restart_check verify
 # Read actual daemon state; neither API status nor docker inspect failure proves cleanup.
 leftovers=$(docker ps -aq --filter "label=agentic.scope=$COMPOSE_PROJECT_NAME")

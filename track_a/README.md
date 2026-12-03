@@ -1,7 +1,7 @@
 # Runtime A
 
 Канонические команды сборки/проверок находятся в [корневом README](../README.md).
-Из корня: `docker compose up --build -d --wait`; CPU-проверки: `./scripts/check.sh`.
+Для CPU-v1 из корня: `docker compose -f track_a/compose.yaml up --build -d --wait`; CPU-проверки: `./scripts/check.sh`.
 
 Gateway (`server.py`) владеет задачами, циклом и модельным адаптером. Executor
 (`executor.py`) владеет сессиями, командами и Docker. У gateway нет socket;

@@ -41,6 +41,8 @@ class ModelProxy:
         last = messages[-1]['content']
         if last.startswith('Tool observations: '):
             return {'answer': 'Fixture tool loop completed.'}
+        if last == 'fixture:read-mock-file':
+            return {'calls': [{'id': 'readback', 'tool': 'ReadFile', 'args': {'path': 'mock.txt'}}]}
         if last == 'fixture:history':
             return {'answer': f"Prior assistant messages: {sum(m['role'] == 'assistant' for m in messages)}"}
         if last == 'fixture:no-write':

@@ -1,0 +1,11 @@
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+6:37PM INF no leaks found
+Ran 152 tests in 8.406s
+OK (skipped=5)
+{"harness": "sequential-v2", "counts": {"pass": 8, "fail": 0, "infra_error": 0}, "outcome": "pass"}
+{"harness": "smolagents-v2", "counts": {"pass": 8, "fail": 0, "infra_error": 0}, "outcome": "pass"}
+Содержимое mock.txt: mock-ok
+Ran 14 tests in 24.075s
+OK
+Crash recovery and durable idempotency passed
+{"passed":true,"owned_sandbox_containers":0}

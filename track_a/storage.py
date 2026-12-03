@@ -54,3 +54,12 @@ class SessionJournals:
 
     def save(self, session):
         self.journal(session['id']).save(session)
+
+    def discard(self, sid):
+        """Forget a provisioning intent after the executor confirms there is no lease."""
+        journal = self.journals[sid]
+        if self.root:
+            # Session journals use SQLite's DELETE mode and have no outstanding transaction.
+            (self.root / (sid + '.sqlite')).unlink()
+        journal.db.close()
+        del self.journals[sid]

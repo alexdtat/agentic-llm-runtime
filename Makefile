@@ -11,3 +11,9 @@ demo:
 	bash scripts/checkpoint3-demo.sh
 matrix:
 	@python3 scripts/checkpoint3_matrix.py --published-deepseek
+
+.PHONY: ci ci-images
+ci:
+	bash scripts/ci-offline.sh
+ci-images:
+	PROBE_TOKEN=ci-image-build docker compose -f track_a/compose.yaml --profile test build

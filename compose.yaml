@@ -1,2 +1,95 @@
-include:
-  - track_a/compose.yaml
+name: agentic-mounted
+x-api: &api
+  build: {context: ., dockerfile: track_a/Dockerfile, target: gateway}
+  runtime: runc
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  healthcheck:
+    test: [CMD, python3, -c, "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ['PORT'] + '/v0/health', timeout=4)"]
+    interval: 3s
+    timeout: 5s
+    retries: 10
+
+services:
+  sandbox-image:
+    build: {context: ., dockerfile: Dockerfile}
+    image: ${COMPOSE_PROJECT_NAME}-sandbox:local
+    runtime: runc
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    command: [python3, -c, "print('sandbox image ready')"]
+
+  application:
+    <<: *api
+    command: [python3, -m, track_a.application]
+    environment:
+      BIND_HOST: 0.0.0.0
+      PORT: "8080"
+      OWNER_TOKENS: '{"client":"${PROBE_TOKEN:?Generate the client token}"}'
+      MOUNT_OWNER: client
+      EXECUTOR_URL: http://execution:8081
+      EXECUTOR_TOKEN: ${V2_EXECUTOR_TOKEN:?Generate the executor token}
+      MODEL_PROXY_URL: http://model-proxy:8082
+      MODEL_PROXY_TOKEN: ${V2_MODEL_TOKEN:?Generate the model token}
+      STATE_DIR: /state
+    ports: ["127.0.0.1:${RUNTIME_PORT:-8080}:8080"]
+    volumes: [application-state:/state]
+    networks: [client, execution, model]
+    depends_on:
+      execution: {condition: service_healthy}
+      model-proxy: {condition: service_healthy}
+
+  execution:
+    <<: *api
+    build: {context: ., dockerfile: track_a/Dockerfile, target: executor}
+    command: [python3, -m, track_a.mounted_executor]
+    environment:
+      BIND_HOST: 0.0.0.0
+      PORT: "8081"
+      PROBE_TOKEN: ${V2_EXECUTOR_TOKEN:?Generate the executor token}
+      MOUNT_GRANT: ${EXPORT_GRANT:?Generate an export grant}
+      SSHFS_MOUNT: ${SSHFS_MOUNT:?Set the absolute server SSHFS mountpoint}
+      SSHFS_VIEW: /export
+      MOUNT_ACCESS_MODE: ${MOUNT_ACCESS_MODE:-rw}
+      RUNTIME_SCOPE: ${COMPOSE_PROJECT_NAME}
+      SANDBOX_IMAGE: ${COMPOSE_PROJECT_NAME}-sandbox:local
+      DOCKER_HOST: unix:///var/run/docker.sock
+      STATE_DIR: /state
+    volumes:
+      - execution-state:/state
+      - /var/run/docker.sock:/var/run/docker.sock
+      - type: bind
+        source: ${SSHFS_MOUNT}
+        target: /export
+        # Preserve the SSHFS access mode for the executor readiness check.
+        bind: {create_host_path: false}
+    networks: [execution]
+    depends_on:
+      sandbox-image: {condition: service_completed_successfully}
+
+  model-proxy:
+    <<: *api
+    command: [python3, -m, track_a.model_proxy]
+    environment:
+      BIND_HOST: 0.0.0.0
+      PORT: "8082"
+      PROBE_TOKEN: ${V2_MODEL_TOKEN:?Generate the model token}
+      MODEL_BACKEND: ${MODEL_BACKEND:-mock}
+      MODEL_BASE_URL: ${MODEL_BASE_URL:-}
+      MODEL_NAME: ${MODEL_NAME:-}
+      MODEL_API_KEY: ${MODEL_API_KEY:-}
+    networks: [model, provider]
+
+networks:
+  client: {}
+  execution: {internal: true}
+  model: {internal: true}
+  provider: {}
+
+volumes:
+  application-state: {}
+  execution-state: {}

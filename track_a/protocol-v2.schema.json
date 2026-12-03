@@ -7,6 +7,11 @@
     "path": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^(?!/)(?!.*(?:^|/)(?:\\.git|\\.\\.)(?:/|$))[^\\u0000]+$"},
     "bytes": {"type": "string", "maxLength": 8192, "contentEncoding": "base64"},
     "files": {"type": "object", "maxProperties": 32, "propertyNames": {"$ref": "#/$defs/path"}, "additionalProperties": {"$ref": "#/$defs/bytes"}},
+    "verifyExport": {
+      "description": "POST /v2/export/verify checks a temporary client directory through the mounted export.",
+      "type": "object", "required": ["grant", "probe"], "additionalProperties": false,
+      "properties": {"grant": {"$ref": "#/$defs/key"}, "probe": {"type": "string", "pattern": "^[0-9a-f]{32}$"}}
+    },
     "createSession": {
       "type": "object", "required": ["request_id", "files"], "additionalProperties": false,
       "properties": {"request_id": {"$ref": "#/$defs/key"}, "files": {"$ref": "#/$defs/files"}}

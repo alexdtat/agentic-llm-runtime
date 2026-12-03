@@ -11,7 +11,9 @@ from track_a.client import Client
 
 
 class Conversation:
-    def __init__(self, client, grant, session_id=None):
+    def __init__(self, client, grant, export, session_id=None):
+        self.export = export.resolve(strict=True)
+        self.connected = False
         self.client = client
         self.grant = grant
         self.sid = session_id
@@ -22,6 +24,17 @@ class Conversation:
         self.closed = False
 
     def connect(self):
+        self.connected = False
+        probe = uuid.uuid4().hex
+        marker = self.export / ('.agentic-verify-' + probe)
+        marker.mkdir(mode=0o700)
+        try:
+            status, value = self.client.request('POST', '/v2/export/verify',
+                                                {'grant': self.grant, 'probe': probe})
+            if status != 200 or value != {'verified': True}:
+                raise RuntimeError('Сервер не подтвердил выбранную папку. Проверьте экспорт и grant')
+        finally:
+            marker.rmdir()
         if self.sid:
             session = self.client.v2('GET', '/' + self.sid)
         else:
@@ -29,10 +42,11 @@ class Conversation:
         self.sid = session['id']
         self.rid = session['active_run']
         self.closed = session['status'] == 'closed'
+        self.connected = True
         return f"Сессия {self.sid} · {session['status']}"
 
     def send(self, text):
-        if not self.sid or self.closed or (self.rid and not self.pending) or not text.strip():
+        if not self.connected or not self.sid or self.closed or (self.rid and not self.pending) or not text.strip():
             raise ValueError('Нужна открытая свободная сессия и текст сообщения')
         if self.pending is None:
             self.pending = {'message': text, 'request_id': uuid.uuid4().hex}
@@ -44,13 +58,13 @@ class Conversation:
         return 'Вы: ' + text
 
     def cancel(self):
-        if not self.rid:
+        if not self.connected or not self.rid:
             raise ValueError('Нет активного запуска')
         self.client.v2('POST', f'/{self.sid}/runs/{self.rid}/cancel', {})
         return 'Отмена запрошена'
 
     def close(self):
-        if not self.sid:
+        if not self.connected or not self.sid:
             raise ValueError('Сессия не открыта')
         self.client.v2('POST', f'/{self.sid}/close', {})
         self.closed = True
@@ -87,22 +101,32 @@ class Conversation:
 
 def main():
     import tkinter as tk
-    from tkinter import ttk
+    from tkinter import filedialog, ttk
     from tkinter.scrolledtext import ScrolledText
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, required=True, help='Local SSH forward port')
-    parser.add_argument('--export', required=True, type=Path, help='Already enrolled local export')
+    parser.add_argument('--export', type=Path, help='Already enrolled local export')
     parser.add_argument('--grant', required=True, help='Grant of this export')
     parser.add_argument('--session', help='Reconnect to an existing session')
     args = parser.parse_args()
     token = os.environ.get('PROBE_TOKEN')
-    if not token or not args.export.is_dir() or not 0 < args.port < 65536:
+    if not token or not 0 < args.port < 65536:
         parser.error('Set PROBE_TOKEN and provide an existing export and valid port')
     client = Client(f'http://127.0.0.1:{args.port}', token)
-    state = Conversation(client, args.grant, args.session)
     root = tk.Tk()
-    root.title('Агент · ' + str(args.export.resolve()))
+    if args.export is None:
+        root.withdraw()
+        selected = filedialog.askdirectory(parent=root, title='Выберите экспортированную папку', mustexist=True)
+        if not selected:
+            root.destroy()
+            return
+        args.export = Path(selected)
+        root.deiconify()
+    if not args.export.is_dir():
+        parser.error('Выберите существующую папку')
+    state = Conversation(client, args.grant, args.export, args.session)
+    root.title('Агент · ' + str(state.export))
     frame = ttk.Frame(root, padding=12)
     frame.pack(fill='both', expand=True)
     status = tk.StringVar(value='Подключение')

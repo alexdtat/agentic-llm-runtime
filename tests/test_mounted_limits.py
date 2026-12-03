@@ -37,6 +37,16 @@ class MountedLimitContract(unittest.TestCase):
                     self.assertTrue(forbidden.isdisjoint(option.split("=", 1)[0] for option in options))
                     self.assertEqual(options.count("--mount"), 1)
 
+    def test_compose_uses_container_view_for_checks_and_host_path_for_docker(self):
+        executor = MountedExecutor("/srv/client", "grant", "scope", "image", None, mount_view="/export")
+        mounted = subprocess.CompletedProcess([], 0, "fuse.sshfs\n", "")
+        with patch("track_a.mounted_executor.subprocess.run", return_value=mounted) as findmnt, \
+                patch("track_a.mounted_executor.docker") as docker:
+            executor.run_container("example", "true")
+            self.assertIn("/export", findmnt.call_args.args[0])
+            self.assertIn("type=bind,src=/srv/client,dst=/work,bind-propagation=rprivate,bind-recursive=disabled",
+                          docker.call_args.args)
+
     def test_mounted_command_passes_a_bounded_timeout_to_worker_and_docker(self):
         outcome = dict(exit_code=0, stdout="", stderr="", truncated=False, error_kind=None)
         with patch("track_a.mounted_executor.docker", return_value=subprocess.CompletedProcess(

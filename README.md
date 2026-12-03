@@ -1,5 +1,19 @@
 # Среда исполнения LLM-агента — задание A
 
+## Финальная защита
+
+[Слайды PDF](docs/defense.pdf) · [PowerPoint с заметками](docs/defense.pptx) · [Матрица БАФ](docs/checkpoint3-evidence/deepseek-matrix.md) · [Отчёт и разбор ошибок](docs/checkpoint-3.md) · [Выбор пары](track_a/docs/adr/0006-harness-pair.md) · [Двухмашинное демо](#сервер-и-клиент-с-настоящим-work) · [Трасса демо](docs/checkpoint3-evidence/mounted-compose-vm.jsonl) · [Результаты CI](docs/checkpoint3-evidence/offline-ci-summary.log)
+
+Из корня клона команды ниже воспроизводят таблицы по сохранённым данным без ключей модели и GPU:
+
+```bash
+make matrix                                      # DeepSeek, итоговая парная серия
+python3 scripts/checkpoint3_matrix.py            # Qwen, включая контрольный повтор
+python3 prototypes/mounted-runtime/measure.py --saved docs/checkpoint2-evidence/measurements.json
+```
+
+Последняя команда пересчитывает медиану и p95 из [сырых замеров](docs/checkpoint2-evidence/measurements.json) и сверяет их с отчётом. Для **новых** измерений тем же протоколом из корня выполните `python3 prototypes/mounted-runtime/measure.py --repeats 12`. Нужен подготовленный однохостовый [стенд ЧП2](prototypes/mounted-runtime/README.md) с cgroup v2, UID 1000, готовыми диагностическими образами, Docker, FUSE и действующим разрешением sudo. Новая серия создаёт отдельный каталог в `results/`. [Условия модели и результаты по попыткам](docs/checkpoint3-evidence/deepseek-attempts.json) · [Протокол серии](docs/checkpoint3-evidence/deepseek-protocol.json)
+
 ## ЧП3 · проверка из чистого клона
 
 Из корня проекта выполните `make matrix`. Нужны Make и Python 3. Команда восстановит из сохранённых попыток DeepSeek таблицу по каждой БАФ, итоги по трём повторам и парное сравнение харнессов. Ключ модели и каталог сырых результатов не требуются. [Компактные данные](docs/checkpoint3-evidence/deepseek-attempts.json) · [Протокол и результаты](docs/checkpoint-3.md#итоговое-парное-сравнение-deepseek)
@@ -22,36 +36,93 @@
 
 Sandbox работает без сети, с UID 1000, файловой системой образа только для чтения и ограничениями ресурсов. Docker socket доступен исполнителю и даёт широкие права на хосте. Стенд рассчитан на одного доверенного оператора. [Проверки изоляции и отказов](docs/mounted-checkpoint2-failures.md) · [Лимиты](docs/mounted-limits-checkpoint2.md)
 
-## Запуск сервера
+## Сервер и клиент с настоящим `/work`
 
-**Для демонстрации ЧП2 с монтированием** нужны клиентский экспорт, SSH-туннель и серверный broker. Отдельные инструкции описывают подготовку, запуск и очистку для [двух машин](docs/two-host-checkpoint2.md) и для [синтетического однохостового стенда](prototypes/mounted-runtime/README.md).
+Нужны две Linux-машины (для клиента подходит ВМ), Docker Engine и Compose v2 на сервере, Python 3 и копия репозитория на обеих. Для примера используется одна выделенная пустая папка, один оператор и CPU-модель-заглушка. Клиент владеет файлами, сервер запускает Application, ModelProxy и MountedExecutor, каждый run получает отдельный sandbox. Для первой сборки может понадобиться доступ к реестру образов.
 
-**Для быстрого запуска CPU-v1** нужны Linux, Docker Engine и Compose 2.24.4+. Этот профиль использует временный `/work` и по умолчанию работает с mock-моделью без GPU. Для первой сборки нужен доступ к реестрам образов и Python-пакетов. Из корня репозитория:
+**1. На клиенте подготовьте папку и SSH-доступ.** Создайте тестовый каталог, например `mkdir -p "$HOME/agentic-work"`. Серверу нужен SFTP-доступ к этой папке по SSH-ключу; проверьте отпечаток ключа хоста при настройке SSH. Обозначим адрес, доступный с сервера, через `CLIENT_HOST`, имя клиента через `CLIENT_USER`, полный путь папки через `CLIENT_DIR`. У QEMU с пробросом SSH это может быть `127.0.0.1` и отдельный порт. Для маршрута через обратный туннель и экспортера с ограниченным деревом и защитой `.git` см. [двухмашинный стенд](docs/two-host-checkpoint2.md). Обычный SFTP-доступ ниже предназначен для выделенной тестовой папки; он сам не добавляет эти ограничения.
+
+**2. На сервере подключите экспорт.** Укажите значения для своего клиента. `CLIENT_KEY` и `KNOWN_HOSTS` — абсолютные пути к ключу и файлу проверенных ключей хостов на сервере. Используйте пустую точку монтирования. Sandbox работает с UID:GID 1000:1000, поэтому этому пользователю необходим доступ к тестовой папке. Выполняйте команды из корня репозитория.
 
 ```bash
-export PROBE_TOKEN="$(od -An -N24 -tx1 /dev/urandom | tr -d ' \n')"
+CLIENT_HOST=laptop.example
+CLIENT_PORT=22
+CLIENT_USER=ubuntu
+CLIENT_DIR=/home/ubuntu/agentic-work
+CLIENT_KEY="$HOME/.ssh/agentic-client"
+KNOWN_HOSTS="$HOME/.ssh/known_hosts"
+MOUNT="$PWD/.runtime/mount"
+mkdir -p "$MOUNT"
+sudo sshfs -F /dev/null -p "$CLIENT_PORT" \
+  -o "IdentityFile=$CLIENT_KEY,UserKnownHostsFile=$KNOWN_HOSTS,StrictHostKeyChecking=yes,IdentitiesOnly=yes,BatchMode=yes" \
+  -o allow_other,default_permissions,nodev,nosuid,noexec,dir_cache=no,attr_timeout=0,entry_timeout=0,negative_timeout=0 \
+  "$CLIENT_USER@$CLIENT_HOST:$CLIENT_DIR" "$MOUNT"
+findmnt --mountpoint "$MOUNT" -o TARGET,FSTYPE
+```
+
+Должен появиться тип `fuse.sshfs`. Пакет `sshfs` устанавливается на сервере. Для режима только чтения добавьте `ro` к опциям SSHFS и укажите `MOUNT_ACCESS_MODE=ro` в серверном `.env`.
+
+**3. На сервере поднимите сервисы.** При первом запуске генератор создаёт локальный `.env` с отдельными случайными токенами и grant для этого экспорта. Для существующего `.env` сверьте поля с [.env.example](.env.example). Клиенту по доверенному каналу передайте только `PROBE_TOKEN` и `EXPORT_GRANT`.
+
+```bash
+python3 scripts/mounted-env.py "$MOUNT"  # один раз
 docker compose up --build -d --wait
+docker compose ps
 ```
 
-Можно также заполнить локальный `.env` по [.env.example](.env.example), заменив пример токена. По умолчанию gateway слушает `127.0.0.1:8080`. При `RUNTIME_PORT=0` узнать назначенный порт можно командой `docker compose port gateway 8080`.
+API слушает `127.0.0.1:8080` на сервере. Executor проверяет наличие SSHFS и передаёт Docker путь к экспорту на хосте. Тома хранят состояние и трассы. Смена экспорта требует остановки Compose, закрытия старых сессий и нового grant. Для независимого экспорта используйте отдельное имя Compose-проекта и отдельные учётные данные.
 
-Штатная остановка с удалением томов и журналов — `docker compose down -v --remove-orphans`. После аварийной остановки сначала поднимите тот же Compose-проект и дождитесь готовности executor, чтобы он удалил оставшиеся sandbox-контейнеры.
-
-## Клиент
-
-Реализован CLI. Для mounted v2 порядок подключения клиента и проверки изменений в выбранной папке приведён в [инструкции ThinkPad ↔ desktop](docs/two-host-checkpoint2.md). Пример ниже работает с **CPU-v1** после запуска сервера. Mock записывает в рабочую папку файл `mock.txt`.
+**4. На клиенте подключитесь и проверьте обмен.** Откройте SSH-туннель к API в отдельном терминале (замените `user@server` своим адресом):
 
 ```bash
-sid=$(docker compose run --rm cli new --request-id demo-session)
-tid=$(docker compose run --rm cli task "$sid" 'Проверка серверного пути' --request-id demo-task)
-docker compose run --rm cli task-watch "$tid"
-docker compose run --rm cli exec "$sid" -- cat /work/mock.txt
-docker compose run --rm cli close "$sid"
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:18080:127.0.0.1:8080 user@server
 ```
 
-После обрыва соединения `task-watch --after N` продолжает чтение событий после номера N. Активную задачу можно отменить через `task-cancel TASK_ID`. В CPU-v1 отмена и таймаут закрывают сессию и удаляют временные файлы. При обычном завершении они сохраняются до `close`.
+В другом клиентском терминале из корня клона введите полученные значения и запустите проверку на подготовленной RW-папке:
+
+```bash
+read -rsp 'Client token: ' PROBE_TOKEN; echo; export PROBE_TOKEN
+read -rsp 'Export grant: ' EXPORT_GRANT; echo; export EXPORT_GRANT
+python3 -m track_a.mounted_check --url http://127.0.0.1:18080 --export "$HOME/agentic-work"
+```
+
+Клиент сверит выбранную папку с grant. Mock через WriteFile создаст содержимое `mock.txt`, клиент проверит его и запишет случайную строку, затем ReadFile прочитает её из sandbox. Команда завершается строкой `PASS session=…`, закрывает сессию и убирает тестовый файл. Если `mock.txt` уже существует, проверка останавливается. Для чата откройте `python3 -m track_a.desktop --port 18080 --grant "$EXPORT_GRANT"` и выберите ту же папку (нужен Python с Tk). При использовании внешней модели параметры `MODEL_BACKEND=openai-compatible`, `MODEL_BASE_URL`, `MODEL_NAME` и `MODEL_API_KEY` читает ModelProxy; автоматическая проверка выше рассчитана на mock.
+
+**Проверка ЧП3, 3 декабря 2026.** Клиент Ubuntu в QEMU подключился к корневому Compose на desktop. В первом запуске клиент увидел запись из sandbox, во втором sandbox прочитал изменённые клиентом байты. Оба запуска завершены, сессия закрыта. После остановки проверено отсутствие тестового файла, монтирования, контейнеров, сетей и томов этого прогона. [JSONL-трасса сессии](docs/checkpoint3-evidence/mounted-compose-vm.jsonl).
+
+**Остановка.** Закройте сессию и клиентский туннель. На сервере выполните `docker compose down`, затем `sudo umount -- "$MOUNT"`. Опция `docker compose down -v` также удаляет тома с состоянием и трассами.
+
+**Прежний CPU-v1** с временным `/work` доступен отдельно: задайте `PROBE_TOKEN` и выполните `docker compose -f track_a/compose.yaml up --build -d --wait`. Для CLI и остановки используйте тот же `-f track_a/compose.yaml`. [Команды CPU-v1](track_a/README.md)
+
+## Трассы сессий v2
+
+Application пишет по одной строке JSON на событие в `STATE_DIR/traces/<session_id>.jsonl`. В корневом Compose это `/state/traces/` внутри Application. Пока стенд работает, трассу открытой или уже закрытой сессии можно прочитать командой:
+
+```bash
+docker compose exec -T application cat "/state/traces/$sid.jsonl"
+```
+
+В строках есть общий `trace_id`, последовательность, время, ID запуска, тип инструмента и ID операции. Для завершённых операций записываются длительность в миллисекундах, исход или код возврата. Вызов модели содержит счётчики токенов, когда их вернул провайдер. Сообщения, ответы, аргументы команд и байты файлов в трассу не входят. Закрытие сессии сохраняет трассу; удаление тома Application удаляет её вместе с состоянием. Для старых сессий история до обновления недоступна.
 
 ## Тесты
+
+**Полный набор CI запускается командой `make ci`.** Из корня клона один раз подготовьте зависимости с доступом к сети. Нужны Linux, Python 3.12 с поддержкой venv, Make, Docker Engine, Compose 2.24.4+ и полная история Git. На Linux x86-64:
+
+```bash
+python3 -m venv .runtime/ci
+.runtime/ci/bin/python -m pip install -r requirements.txt -r track_a/harness-requirements.txt -r track_a/baf-v2/grader-requirements.txt
+curl -fsSL --retry 2 -o .runtime/ci/gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz
+echo '9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  .runtime/ci/gitleaks.tar.gz' | sha256sum --check && tar -xzf .runtime/ci/gitleaks.tar.gz -C .runtime/ci/bin gitleaks
+make ci-images
+```
+
+Повторите `make ci-images` после изменения исходников, входящих в Docker-образы. После подготовки можно отключить интернет:
+
+```bash
+make ci
+```
+
+Команда проверяет историю Git, UI/CLI, инфраструктуру, сохранённые матрицы и дымовой набор БАФ на обоих харнесах с mock-моделью. Затем выполняет HTTP-демо v2 и Docker-проверки CPU-v1 с аварийным перезапуском и очисткой. Использует локальные образы, внутренние сети Docker и loopback. Нужен доступ к локальному Docker-сокету. Ключи модели, SSHFS, ВМ и сервер из корневого Compose для CI не требуются. Код возврата ненулевой при ошибке любого этапа. [Результат локального прогона без внешнего интерфейса](docs/checkpoint3-evidence/offline-ci-summary.log).
 
 Команды запускаются из корня репозитория. [Полный перечень шагов GitHub Actions](.github/workflows/cpu.yml) · [Успешная проверка сдаваемой ревизии ЧП2](https://github.com/alexdtat/agentic-llm-runtime/actions/runs/44729876856)
 

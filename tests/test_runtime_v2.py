@@ -49,6 +49,98 @@ class RuntimeV2Tests(unittest.TestCase):
     def session(self):
         return self.client.v2('POST', '', {'request_id': 'session', 'files': {}})['id']
 
+    def test_mounted_refusal_releases_capacity_and_can_retry_after_restart(self):
+        from unittest.mock import patch
+        from track_a.mounted_executor import MountedExecutor
+
+        backend = MountedExecutor('/mnt/export', 'grant', 'test', 'sandbox', self.root / 'mounted')
+        executor = self.service(backend, 'executor')
+        def mounted_client():
+            app = Application(executor, self.model, {'a': 'alice'}, self.root / 'mounted-app', mount_owner='a')
+            return self.service(app, 'alice')
+
+        first = {'request_id': 'first', 'grant': 'grant'}
+        retry = {'request_id': 'retry', 'grant': 'grant'}
+        with patch.object(backend, 'check_mount'):
+            client = mounted_client()
+            sid = client.v2('POST', '', first)['id']
+            status, rejection = client.request('POST', '/v2/sessions', retry)
+            self.assertEqual((status, rejection['error']), (409, 'export_unavailable'))
+            self.assertEqual(len(backend.sessions), 1)
+            for i in range(16):
+                status, rejection = client.request('POST', '/v2/sessions',
+                                                   {'request_id': f'bad-{i}', 'grant': 'unknown'})
+                self.assertEqual((status, rejection['error']), (409, 'unknown_grant'))
+            self.assertEqual(list((self.root / 'mounted-app').glob('*.sqlite')),
+                             [self.root / 'mounted-app' / f'{sid}.sqlite'])
+            client = mounted_client()
+            client.v2('POST', f'/{sid}/close', {})
+            opened = client.v2('POST', '', retry)
+            self.assertEqual(opened['status'], 'open')
+            self.assertEqual(client.v2('POST', '', retry)['id'], opened['id'])
+
+    def test_lost_provision_reply_keeps_original_lease_on_retry(self):
+        from unittest.mock import patch
+
+        request = self.executor.request
+        def lose_reply(*args, **kwargs):
+            self.assertEqual(request(*args, **kwargs)[0], 200)
+            raise TimeoutError()
+
+        with patch.object(self.executor, 'request', side_effect=lose_reply):
+            status, _ = self.client.request('POST', '/v2/sessions', {'request_id': 'session', 'files': {}})
+        self.assertEqual(status, 503)
+        sid, = self.fixture.sessions
+        recovered = Application(self.executor, self.model, {'a': 'alice'}, self.root / 'app')
+        self.assertEqual(recovered.sessions[sid]['status'], 'provisioning')
+        client = self.service(recovered, 'alice')
+        self.assertEqual(client.v2('POST', '', {'request_id': 'session', 'files': {}})['id'], sid)
+        self.assertEqual(list(self.fixture.sessions), [sid])
+
+    def test_jsonl_trace_survives_replay_window_close_and_restart(self):
+        from unittest.mock import patch
+
+        sid = self.session()
+        path = self.root / 'app' / 'traces' / f'{sid}.jsonl'
+        model_request = self.model.request
+
+        def metered(*args, **kwargs):
+            status, response = model_request(*args, **kwargs)
+            response['usage'] = {'completion_tokens': 7, 'extra': 'private usage metadata'}
+            return status, response
+
+        with patch.object(self.model, 'request', side_effect=metered):
+            for i in range(12):
+                run = self.client.v2('POST', f'/{sid}/runs',
+                                     {'request_id': f'run-{i}', 'message': 'private user message'})
+                result = self.client.wait_run(sid, run['id'])
+                self.assertEqual(result['status'], 'completed')
+
+        self.assertEqual(self.client.events(sid, 0)[0], 410)
+        self.client.v2('POST', f'/{sid}/close', {})
+        self.client.v2('POST', f'/{sid}/close', {})
+        data = path.read_bytes()
+        rows = [json.loads(line) for line in data.splitlines()]
+        self.assertEqual([x['sequence'] for x in rows], list(range(len(rows))))
+        self.assertEqual({x['trace_id'] for x in rows}, {sid})
+        self.assertEqual((rows[0]['type'], rows[-1]['type']), ('session.opened', 'session.closed'))
+        self.assertEqual(sum(x['type'] == 'run.result' for x in rows), 12)
+        for row in rows:
+            if row['type'] in ('run.result', 'tool.result', 'model.completed'):
+                self.assertGreaterEqual(row['duration_ms'], 0)
+            if row['type'] == 'model.completed':
+                self.assertEqual(row['tokens'], {'completion_tokens': 7})
+        self.assertEqual({row['tool'] for row in rows if row['type'] == 'tool.started'}, {'ReadFile', 'WriteFile'})
+        for private in (b'private user message', b'private usage metadata', b'mock.txt',
+                        b'bW9jay1vawo=', b'Fixture tool loop completed.'):
+            self.assertNotIn(private, data)
+
+        # Simulate an interrupted write between the trace append and the SQLite commit.
+        with path.open('ab') as stream:
+            stream.write(b'{"partial"')
+        Application(self.executor, self.model, {'a': 'alice'}, self.root / 'app')
+        self.assertEqual(path.read_bytes(), data)
+
     def test_slow_model_exhausts_run_deadline_before_client_wait(self):
         import time
         from unittest.mock import patch

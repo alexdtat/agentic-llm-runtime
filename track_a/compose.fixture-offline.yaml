@@ -1,0 +1,11 @@
+# The offline demo reuses the prepared gateway image (same build target for all three).
+services:
+  application:
+    image: agentic-gateway:cpu-v1
+    ports: !reset []
+  execution:
+    image: agentic-gateway:cpu-v1
+  model-proxy:
+    image: agentic-gateway:cpu-v1
+networks:
+  client: {internal: true}

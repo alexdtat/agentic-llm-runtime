@@ -14,6 +14,7 @@ from track_a.http_api import Conflict, key, serve
 from track_a.run_loop import RunError
 from track_a import agent_skills, harnesses
 from track_a.storage import SessionJournals
+from track_a.session_trace import SessionTraces, record
 
 CONFIG = {'model': 'default', 'harness': 'sequential-v2', 'steps': 8,
           'context_bytes': 14000, 'seconds': 60, 'execution': 'fixture'}
@@ -37,6 +38,9 @@ class Application:
         self.execution_profile = 'mounted' if mount_owner is not None else 'fixture'
         self.store = SessionJournals(root)
         self.sessions = self.store.load()
+        self.traces = SessionTraces(self.store.root)
+        for session in self.sessions.values():
+            self.traces.recover(session)
         self.locks = {sid: threading.RLock() for sid in self.sessions}
         self.lock = threading.Lock()
         self.stopping = False
@@ -93,14 +97,28 @@ class Application:
                 self.sessions[sid] = session
                 self.locks[sid] = threading.RLock()
             sid = session['id']
-        with self.locks[sid]:
+            lock = self.locks[sid]
+        with lock:
+            # A concurrent request with this key may have just received a definitive refusal.
+            if session.get('refusal'):
+                raise Conflict(session['refusal'])
             if session['fingerprint'] != fingerprint:
                 raise Conflict('Session key reused with different payload')
             if session['status'] == 'provisioning':
-                lease = self.execution(session, 'provision', provision)
+                status, lease = self.executor.request(
+                    'POST', f"/{self.execution_profile}/{sid}/provision", provision, timeout=10)
+                if status == 409 and lease.get('lease') == 'absent':
+                    with self.lock:
+                        self.store.discard(sid)
+                        del self.sessions[sid], self.locks[sid]
+                        session['refusal'] = lease['error']
+                    raise Conflict(lease['error'])
+                if status != 200:
+                    raise RunError('upstream_rejected')
                 if lease['closed']:
                     raise RunError('provisioning_failed')
                 session.update(status='open', generation=lease['generation'])
+                self.traces.append(session, record(session, None, 'session.opened', {}, time.time()))
                 self.store.save(session)
             return 200, self.snapshot(session)
 
@@ -111,8 +129,10 @@ class Application:
     def event(self, session, run, event_type, **payload):
         session['cursor'] += 1
         sequence = session['cursor']
+        timestamp = time.time()
+        self.traces.append(session, record(session, run, event_type, payload, timestamp))
         session['events'].append(dict(schema_version=2, event_id=f"{session['id']}:{sequence}",
-                                      sequence=sequence, timestamp=time.time(), session_id=session['id'],
+                                      sequence=sequence, timestamp=timestamp, session_id=session['id'],
                                       run_id=run['id'], type=event_type, payload=payload))
         session['events'] = session['events'][-128:]
         self.store.save(session)
@@ -253,13 +273,18 @@ class Application:
             self.finish(session, session['runs'][session['active_run']], 'cancelled', reason='session_closed')
         self.execution(session, 'release', {})
         tombstone = {key: session[key] for key in ('id', 'owner', 'request_id', 'fingerprint')}
-        tombstone['status'] = 'closed'
+        tombstone.update(status='closed', cursor=session['cursor'] + 1,
+                         trace_bytes=session.get('trace_bytes', 0))
+        self.traces.append(tombstone, record(tombstone, None, 'session.closed', {}, time.time()))
+        del tombstone['cursor']
         self.store.save(tombstone)
         session.clear()
         session.update(tombstone)
 
     def route(self, owner, method, path, body, query):
         parts = path.strip('/').split('/')
+        if method == 'POST' and parts == ['v2', 'export', 'verify'] and self.execution_profile == 'mounted':
+            return self.executor.request('POST', '/mounted/export/verify', body, timeout=5)
         if method == 'POST' and parts == ['v2', 'sessions']:
             return self.create(owner, body)
         if len(parts) not in (3, 4, 5, 6) or parts[:2] != ['v2', 'sessions']:

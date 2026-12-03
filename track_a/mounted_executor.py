@@ -1,6 +1,7 @@
 """Private v2 executor for one operator-provisioned SSHFS export on local Docker."""
 import json
 import os
+import re
 import subprocess
 import threading
 
@@ -25,7 +26,7 @@ if not os.statvfs('/work').f_flag & os.ST_RDONLY:
 
 
 class MountedExecutor:
-    def __init__(self, mount, grant, scope, image, root, *, access_mode='rw'):
+    def __init__(self, mount, grant, scope, image, root, *, access_mode='rw', mount_view=None):
         key(grant)
         key(scope)
         if not os.path.isabs(mount) or ',' in mount or os.path.normpath(mount) != mount:
@@ -33,6 +34,7 @@ class MountedExecutor:
         if access_mode not in ('ro', 'rw'):
             raise ValueError('Mount access mode must be ro or rw')
         self.mount, self.grant = mount, grant
+        self.mount_view = mount_view or mount
         self.access_mode = access_mode
         self.containers = State(scope='mounted-' + scope, image=image)
         self.store = SessionJournals(root)
@@ -54,7 +56,7 @@ class MountedExecutor:
 
     def check_mount(self):
         columns = 'FSTYPE,VFS-OPTIONS' if self.access_mode == 'ro' else 'FSTYPE'
-        result = subprocess.run(['findmnt', '-rnC', '--mountpoint', self.mount, '-o', columns],
+        result = subprocess.run(['findmnt', '-rnC', '--mountpoint', self.mount_view, '-o', columns],
                                 capture_output=True, text=True, timeout=2)
         observed = [line.split() for line in result.stdout.splitlines() if line.strip()]
         if result.returncode or {row[0] for row in observed} != {'fuse.sshfs'}:
@@ -100,16 +102,29 @@ class MountedExecutor:
             return 404, {'error': 'unknown_route'}
         _, sid, action = parts
         key(sid)
+        if sid == 'export' and action == 'verify':
+            fields(body, 'grant', 'probe')
+            if body['grant'] != self.grant:
+                raise Conflict('Unknown export grant')
+            probe = body['probe']
+            if not isinstance(probe, str) or not re.fullmatch('[0-9a-f]{32}', probe):
+                raise TypeError('Invalid export probe')
+            self.check_mount()
+            path = os.path.join(self.mount_view, '.agentic-verify-' + probe)
+            result = subprocess.run(['test', '-d', path], timeout=2)
+            return 200, {'verified': result.returncode == 0}
         if action == 'exec':
             return self.execute(sid, body)
         with self.lock:
             if action == 'provision':
                 fields(body, 'grant')
                 if body['grant'] != self.grant:
+                    if sid not in self.sessions:
+                        return 409, {'error': 'unknown_grant', 'lease': 'absent'}
                     raise Conflict('Unknown export grant')
                 if sid not in self.sessions:
                     if self.stopping or any(not s['closed'] for s in self.sessions.values()):
-                        raise Conflict('Export is already leased')
+                        return 409, {'error': 'export_unavailable', 'lease': 'absent'}
                     self.check_mount()
                     session = dict(id=sid, generation=1, active=None, closed=False,
                                    access_mode=self.access_mode,
@@ -323,7 +338,8 @@ def main():
         raise RuntimeError('Use the local Docker socket for the mounted profile')
     backend = MountedExecutor(os.environ['SSHFS_MOUNT'], os.environ['MOUNT_GRANT'],
                               os.environ['RUNTIME_SCOPE'], os.environ.get('SANDBOX_IMAGE', 'agentic-sandbox:cpu-v1'),
-                              os.environ['STATE_DIR'], access_mode=os.environ.get('MOUNT_ACCESS_MODE', 'rw'))
+                              os.environ['STATE_DIR'], access_mode=os.environ.get('MOUNT_ACCESS_MODE', 'rw'),
+                              mount_view=os.environ.get('SSHFS_VIEW'))
     backend.recover()
     serve(backend, int(os.environ.get('PORT', '8081')))
 
