@@ -17,3 +17,7 @@ ci:
 	bash scripts/ci-offline.sh
 ci-images:
 	PROBE_TOKEN=ci-image-build docker compose -f track_a/compose.yaml --profile test build
+
+.PHONY: matrix-final
+matrix-final:
+	@python3 scripts/final_matrix.py

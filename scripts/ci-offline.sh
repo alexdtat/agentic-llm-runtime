@@ -12,6 +12,7 @@ done
 gitleaks git . --log-opts=--all --redact=100 --no-banner
 python3 -m unittest discover -v
 make matrix
+make -s matrix-final | cmp - docs/checkpoint3-evidence/final-matrix.md
 python3 scripts/checkpoint3_matrix.py
 for harness in sequential-v2 smolagents-v2; do
     python3 -m track_a.baf_smoke --harness "$harness" --output "results/smoke-$harness"

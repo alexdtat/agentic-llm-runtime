@@ -2,12 +2,13 @@
 
 ## Финальная защита
 
-[Слайды PDF](docs/defense.pdf) · [PowerPoint с заметками](docs/defense.pptx) · [Матрица БАФ](docs/checkpoint3-evidence/deepseek-matrix.md) · [Отчёт и разбор ошибок](docs/checkpoint-3.md) · [Выбор пары](track_a/docs/adr/0006-harness-pair.md) · [Двухмашинное демо](#сервер-и-клиент-с-настоящим-work) · [Трасса демо](docs/checkpoint3-evidence/mounted-compose-vm.jsonl) · [Результаты CI](docs/checkpoint3-evidence/offline-ci-summary.log)
+[Слайды PDF](docs/defense.pdf) · [PowerPoint с заметками](docs/defense.pptx) · [Матрица БАФ](docs/checkpoint3-evidence/final-matrix.md) · [Отчёт и разбор ошибок](docs/checkpoint-3.md) · [Выбор пары](track_a/docs/adr/0006-harness-pair.md) · [Двухмашинное демо](#сервер-и-клиент-с-настоящим-work) · [Трасса демо](docs/checkpoint3-evidence/mounted-compose-vm.jsonl) · [Результаты CI](docs/checkpoint3-evidence/offline-ci-summary.log)
 
 Из корня клона команды ниже воспроизводят таблицы по сохранённым данным без ключей модели и GPU:
 
 ```bash
-make matrix                                      # DeepSeek, итоговая парная серия
+make matrix-final                                # Три пары, исходная серия и полный повтор
+make matrix                                      # Детали исходного парного сравнения 1017
 python3 scripts/checkpoint3_matrix.py            # Qwen, включая контрольный повтор
 python3 prototypes/mounted-runtime/measure.py --saved docs/checkpoint2-evidence/measurements.json
 ```
@@ -16,7 +17,7 @@ python3 prototypes/mounted-runtime/measure.py --saved docs/checkpoint2-evidence/
 
 ## ЧП3 · проверка из чистого клона
 
-Из корня проекта выполните `make matrix`. Нужны Make и Python 3. Команда восстановит из сохранённых попыток DeepSeek таблицу по каждой БАФ, итоги по трём повторам и парное сравнение харнессов. Ключ модели и каталог сырых результатов не требуются. [Компактные данные](docs/checkpoint3-evidence/deepseek-attempts.json) · [Протокол и результаты](docs/checkpoint-3.md#итоговое-парное-сравнение-deepseek)
+Из корня проекта выполните `make matrix-final`. Нужны Make и Python 3. Команда восстановит из сохранённых попыток DeepSeek таблицу по каждой БАФ, итоги по трём повторам и сводку по обеим сериям. Ключ модели и каталог сырых результатов не требуются. [Данные всех 702 попыток](docs/checkpoint3-evidence/final-attempts.json) · [Протокол и результаты](docs/checkpoint-3.md#итоговое-парное-сравнение-deepseek)
 
 Для демонстрации клиента выполните `make demo` (Linux, Python 3, Docker Engine и Compose v2 с поддержкой `--wait`). Команда запускает Application, ModelProxy и FixtureExecutor в отдельном Compose-проекте, открывает сессию штатным CLI, отправляет сообщение, выводит вызовы WriteFile и ReadFile, проверяет содержимое mock.txt и закрывает сессию. При выходе удаляются контейнеры и тома этой демонстрации. Порт на loopback назначается автоматически. Первая сборка может потребовать доступа к реестру образов.
 

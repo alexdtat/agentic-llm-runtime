@@ -1,0 +1,7040 @@
+{
+ "sequential-v2 + 1017": {
+  "исходная": [
+   {
+    "task": "B1.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.30792843100062,
+    "tokens": 236,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 43.65423312300118,
+    "tokens": 595,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.19661359900056,
+    "tokens": 1097,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 22.90213727599621,
+    "tokens": 262,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.35346450199722,
+    "tokens": 1244,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 27.276823526000953,
+    "tokens": 500,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 31.863987354001438,
+    "tokens": 721,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.29079141699913,
+    "tokens": 850,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.208990867002285,
+    "tokens": 995,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 34.20171871299681,
+    "tokens": 735,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 27.474784678001015,
+    "tokens": 601,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 34.285599418995844,
+    "tokens": 697,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 31.126714212005027,
+    "tokens": 398,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 32.999987467999745,
+    "tokens": 666,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.20576307500596,
+    "tokens": 1981,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 38.9440663350033,
+    "tokens": 739,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.25346709299629,
+    "tokens": 110,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B6.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.29242412399617,
+    "tokens": 60,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B7.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 25.97102833000099,
+    "tokens": 552,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.33515302299929,
+    "tokens": 252,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B7.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.08573207799782,
+    "tokens": 964,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B8.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 22.686443309001334,
+    "tokens": 359,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 26.78700012799527,
+    "tokens": 471,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 51.61092754499987,
+    "tokens": 1317,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 54.05770574900089,
+    "tokens": 714,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.10826127800101,
+    "tokens": 1520,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 45.25976146899484,
+    "tokens": 819,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 28.21780107000086,
+    "tokens": 547,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.75363954599743,
+    "tokens": 424,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 29.969747051000013,
+    "tokens": 674,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 34.50685313199938,
+    "tokens": 1117,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 16.947999926000193,
+    "tokens": 356,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.14093298600346,
+    "tokens": 319,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "S-B7",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 31.272909912004252,
+    "tokens": 1517,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 27.57488406199991,
+    "tokens": 1065,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 12.292718923999928,
+    "tokens": 571,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 23.974782146004145,
+    "tokens": 1451,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Нужно различить NA, экранированные литералы и похожие токены.",
+    "seconds": 58.82987470900116,
+    "tokens": 2465,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 22.603530307002075,
+    "tokens": 783,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 14.961116455997399,
+    "tokens": 263,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 17.89383269600512,
+    "tokens": 575,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.396552261998295,
+    "tokens": 169,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B2.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 14.54677605300094,
+    "tokens": 262,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 38.45103494999785,
+    "tokens": 1048,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.459086581999145,
+    "tokens": 593,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.857849018000707,
+    "tokens": 771,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 35.25404305599659,
+    "tokens": 1127,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.403404220000084,
+    "tokens": 318,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B4.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 60.5411399500008,
+    "tokens": 1787,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 20.092648281999573,
+    "tokens": 594,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.49789776399848,
+    "tokens": 640,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 19.900609930999053,
+    "tokens": 398,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Required test command and observed failures are missing",
+    "seconds": 27.85600437800167,
+    "tokens": 464,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Required build command, exit status and stderr evidence are missing",
+    "seconds": 20.42345590900368,
+    "tokens": 446,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 27.97804205200373,
+    "tokens": 651,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.21070592600154,
+    "tokens": 113,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B6.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 62.92943204299809,
+    "tokens": 52,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B7.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 20.219783941996866,
+    "tokens": 438,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 44.5841289730015,
+    "tokens": 1129,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 34.587948676999076,
+    "tokens": 946,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 16.740268472000025,
+    "tokens": 398,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.21487530400191,
+    "tokens": 132,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B8.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 29.448909640006605,
+    "tokens": 1187,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 23.466365132000647,
+    "tokens": 575,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 47.517551992001245,
+    "tokens": 1911,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 35.03595481999946,
+    "tokens": 1132,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.102671672000724,
+    "tokens": 498,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 49.20774674700078,
+    "tokens": 2302,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 19.82755584199913,
+    "tokens": 511,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 54.728279946997645,
+    "tokens": 1713,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 15.941759132998413,
+    "tokens": 366,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 39.37900230399828,
+    "tokens": 1574,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 47.06395906000398,
+    "tokens": 2171,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 21.93115692300489,
+    "tokens": 1009,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 9.99186478000047,
+    "tokens": 358,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.670077963994117,
+    "tokens": 731,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 27.518055654996715,
+    "tokens": 1566,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 27.40363037899806,
+    "tokens": 925,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 12.674393561996112,
+    "tokens": 263,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 20.76357579800242,
+    "tokens": 539,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 35.10292446299718,
+    "tokens": 918,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 13.171921260996896,
+    "tokens": 262,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 52.77383616300358,
+    "tokens": 1436,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 20.26341582200257,
+    "tokens": 512,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 26.591757895999763,
+    "tokens": 776,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 29.929015896996134,
+    "tokens": 1020,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.335771883001144,
+    "tokens": 1835,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 43.299001872997906,
+    "tokens": 1696,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 17.11460107700259,
+    "tokens": 546,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 26.12709357899439,
+    "tokens": 798,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 15.060953445004998,
+    "tokens": 365,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 19.376101945999835,
+    "tokens": 578,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Required build command, exit status and stderr evidence are missing",
+    "seconds": 18.25239234699984,
+    "tokens": 454,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 20.29126836999785,
+    "tokens": 713,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 42.37375595400226,
+    "tokens": 2158,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 53.97225998900103,
+    "tokens": 2305,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 12.552982885004894,
+    "tokens": 531,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 19.176045890999376,
+    "tokens": 1109,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 15.924190842000826,
+    "tokens": 628,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 16.879319584993937,
+    "tokens": 392,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 21.801541004999308,
+    "tokens": 546,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 24.284899390993814,
+    "tokens": 1122,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 33.275035413003934,
+    "tokens": 726,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.361375097003474,
+    "tokens": 2977,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 58.468666129003395,
+    "tokens": 2428,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 23.553764099997352,
+    "tokens": 606,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 19.260020016001363,
+    "tokens": 598,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 14.657875134995265,
+    "tokens": 551,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 30.24202031599998,
+    "tokens": 1227,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.419092582000303,
+    "tokens": 302,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 57.93876179099607,
+    "tokens": 1288,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 41.50682199500443,
+    "tokens": 1359,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 23.818517536004947,
+    "tokens": 792,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 19.23161532299855,
+    "tokens": 610,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 23.160452468000585,
+    "tokens": 887,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 36.41261399099312,
+    "tokens": 1194,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 26.500703508994775,
+    "tokens": 1015,
+    "missing_usage": 0,
+    "timeouts": 0
+   }
+  ],
+  "повтор": [
+   {
+    "task": "B1.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 17.479805928000133,
+    "tokens": 236,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 27.211479580997548,
+    "tokens": 610,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 36.61473220699554,
+    "tokens": 716,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 13.324460488001932,
+    "tokens": 291,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 34.0902763500053,
+    "tokens": 1024,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 16.078718875003688,
+    "tokens": 532,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 19.002974607996293,
+    "tokens": 1024,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.37081506800314,
+    "tokens": 1396,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 48.50574061500083,
+    "tokens": 2126,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 48.69515943699662,
+    "tokens": 1668,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 46.11415580099856,
+    "tokens": 542,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 22.26944067399745,
+    "tokens": 724,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 14.259545929002343,
+    "tokens": 388,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Required test command and observed failures are missing",
+    "seconds": 22.005544037005166,
+    "tokens": 520,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Required build command, exit status and stderr evidence are missing",
+    "seconds": 17.73406242099736,
+    "tokens": 355,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 26.800059883003996,
+    "tokens": 713,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 48.03087912999763,
+    "tokens": 2158,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.18936457699601,
+    "tokens": 61,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B7.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.08058490800613,
+    "tokens": 510,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.0746535129947,
+    "tokens": 559,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Ожидались противоречие и идентификаторы обоих правил",
+    "seconds": 50.373898249003105,
+    "tokens": 884,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 40.12529071800236,
+    "tokens": 358,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 32.44864171500376,
+    "tokens": 471,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 45.99025507699844,
+    "tokens": 989,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 52.895479361999605,
+    "tokens": 1007,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.24669949800591,
+    "tokens": 1817,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 46.30557363099797,
+    "tokens": 790,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 28.988844654995773,
+    "tokens": 649,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.48566179100453,
+    "tokens": 547,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 24.2749404770002,
+    "tokens": 610,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 34.817688515002374,
+    "tokens": 877,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.071462038999016,
+    "tokens": 307,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 45.03236946600373,
+    "tokens": 1669,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.20943687600084,
+    "tokens": 2700,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 23.598261716004345,
+    "tokens": 768,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 19.300629343000764,
+    "tokens": 606,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.253040364004846,
+    "tokens": 429,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 40.62367412000458,
+    "tokens": 1365,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 24.909925640997244,
+    "tokens": 783,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 11.670327063999139,
+    "tokens": 234,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 31.780885922999005,
+    "tokens": 874,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 43.18662285499886,
+    "tokens": 729,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 13.571241354002268,
+    "tokens": 266,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 44.634976957997424,
+    "tokens": 1257,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 29.186974198004464,
+    "tokens": 532,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 35.27339249799843,
+    "tokens": 1152,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 27.662145498004975,
+    "tokens": 975,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.2030079210017,
+    "tokens": 898,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.1",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.36803529899771,
+    "tokens": 1713,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 24.36265995699796,
+    "tokens": 558,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 26.303671991001465,
+    "tokens": 658,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.742339158001414,
+    "tokens": 481,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 29.396074623997265,
+    "tokens": 629,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 15.803167181999015,
+    "tokens": 261,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 38.30929585499689,
+    "tokens": 837,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 59.1378040730051,
+    "tokens": 2162,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.216397232004965,
+    "tokens": 61,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B7.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 28.166647771999124,
+    "tokens": 695,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 47.224331577002886,
+    "tokens": 1263,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.27543648300343,
+    "tokens": 2652,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.767094893999456,
+    "tokens": 356,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 29.4638401350021,
+    "tokens": 788,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 28.19298711099691,
+    "tokens": 1218,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 33.57810594700277,
+    "tokens": 972,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 28.81916347800143,
+    "tokens": 1326,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 54.71003751700482,
+    "tokens": 2826,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 16.2964482210009,
+    "tokens": 603,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 14.899652856998728,
+    "tokens": 672,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 14.624318560003303,
+    "tokens": 813,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.77512964500056,
+    "tokens": 1113,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 8.934330290998332,
+    "tokens": 321,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 16.0687244169967,
+    "tokens": 762,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 26.888386374994298,
+    "tokens": 2072,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 19.524984121999296,
+    "tokens": 1304,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 8.602503724003327,
+    "tokens": 363,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 14.935994986997684,
+    "tokens": 800,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.820710881002015,
+    "tokens": 1306,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.67217828900175,
+    "tokens": 1136,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 10.534492405997298,
+    "tokens": 240,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 16.66018534899922,
+    "tokens": 567,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 28.556332799998927,
+    "tokens": 706,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 9.114497038004629,
+    "tokens": 261,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 23.1222474449969,
+    "tokens": 1168,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 13.865120010006649,
+    "tokens": 534,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 13.201484479999635,
+    "tokens": 775,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 15.298680573003367,
+    "tokens": 1029,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 20.743433030998858,
+    "tokens": 1301,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.43014710499847,
+    "tokens": 1126,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 10.40094284999941,
+    "tokens": 494,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 12.972447030006151,
+    "tokens": 559,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 10.921984780994535,
+    "tokens": 373,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 12.104745658005413,
+    "tokens": 656,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Required build command, exit status and stderr evidence are missing",
+    "seconds": 11.387475871997594,
+    "tokens": 427,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 14.216067162997206,
+    "tokens": 582,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 27.801342070997634,
+    "tokens": 2165,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 36.69027738899604,
+    "tokens": 2144,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 11.0779983800021,
+    "tokens": 510,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 38.5544461180034,
+    "tokens": 2824,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 10.226694438999402,
+    "tokens": 666,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 10.943054454000958,
+    "tokens": 360,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 50.28565854699991,
+    "tokens": 1587,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 31.7673581239942,
+    "tokens": 1721,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 32.17604107600346,
+    "tokens": 989,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 44.68325359700248,
+    "tokens": 2323,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 40.642512434998935,
+    "tokens": 2492,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 47.629639203005354,
+    "tokens": 1997,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 16.01114996999968,
+    "tokens": 509,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 13.799512119003339,
+    "tokens": 488,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 39.908654822000244,
+    "tokens": 2250,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 11.05268488299771,
+    "tokens": 294,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 21.738537675999396,
+    "tokens": 997,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 24.89591331599513,
+    "tokens": 1333,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 17.52367176899861,
+    "tokens": 832,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 16.916242088998843,
+    "tokens": 581,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 23.39701830100239,
+    "tokens": 1037,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 45.77786598300008,
+    "tokens": 2645,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.677956500003347,
+    "tokens": 858,
+    "missing_usage": 0,
+    "timeouts": 0
+   }
+  ]
+ },
+ "smolagents-v2 + 1017": {
+  "исходная": [
+   {
+    "task": "B1.1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.28134514900012,
+    "tokens": 946,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 51.73461416300415,
+    "tokens": 623,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 52.35898687000008,
+    "tokens": 655,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 24.027722039994842,
+    "tokens": 266,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.08697650999966,
+    "tokens": 1326,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 26.19682571199519,
+    "tokens": 528,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 41.48094139700697,
+    "tokens": 864,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 46.24944962000154,
+    "tokens": 981,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.290609788004076,
+    "tokens": 1205,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 29.307261969996034,
+    "tokens": 594,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 22.483399566001026,
+    "tokens": 480,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 29.204739435001102,
+    "tokens": 659,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 25.634569595000357,
+    "tokens": 439,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 25.321301673997368,
+    "tokens": 460,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Required build command, exit status and stderr evidence are missing",
+    "seconds": 22.091330039998866,
+    "tokens": 456,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 37.11653684599878,
+    "tokens": 817,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.23568488199817,
+    "tokens": 117,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B6.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.24111922600423,
+    "tokens": 52,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B7.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 30.532174302003114,
+    "tokens": 550,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 57.49781244299811,
+    "tokens": 1142,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 47.520443855995836,
+    "tokens": 959,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 34.695129050000105,
+    "tokens": 743,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 18.703667244000826,
+    "tokens": 364,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 56.03538581199973,
+    "tokens": 1091,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 51.57109556600335,
+    "tokens": 728,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.221287370004575,
+    "tokens": 1363,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.39617566699599,
+    "tokens": 2703,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 30.233637780002027,
+    "tokens": 526,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 27.348059481002565,
+    "tokens": 639,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 22.43784231600148,
+    "tokens": 644,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 34.21086506199936,
+    "tokens": 836,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 16.57987604200025,
+    "tokens": 333,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 45.47334078600397,
+    "tokens": 1365,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 47.54536742599885,
+    "tokens": 2309,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 28.473549212998478,
+    "tokens": 1885,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 17.53522542099381,
+    "tokens": 608,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 22.442648415002623,
+    "tokens": 1085,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 49.37769560099696,
+    "tokens": 3057,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 49.833527394002886,
+    "tokens": 1293,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 17.770907915997668,
+    "tokens": 343,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 37.44654897900182,
+    "tokens": 673,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.18090331299754,
+    "tokens": 861,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 26.417195638998237,
+    "tokens": 250,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 44.959479864999594,
+    "tokens": 1278,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 22.032548573995882,
+    "tokens": 618,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 28.154447446999256,
+    "tokens": 909,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 39.70058558299934,
+    "tokens": 1260,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.21801216500171,
+    "tokens": 1134,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 32.42040500200528,
+    "tokens": 995,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 30.015629910994903,
+    "tokens": 644,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 29.803063475999807,
+    "tokens": 813,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 23.0471094789973,
+    "tokens": 431,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 24.682206459001463,
+    "tokens": 606,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Required build command, exit status and stderr evidence are missing",
+    "seconds": 22.280220733002352,
+    "tokens": 462,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 24.422528999995848,
+    "tokens": 535,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.206509518997336,
+    "tokens": 2165,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.182240934998845,
+    "tokens": 61,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B7.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 29.967102266004076,
+    "tokens": 736,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 55.61192716599908,
+    "tokens": 1595,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.326860642999236,
+    "tokens": 2468,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 20.627493651001714,
+    "tokens": 417,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 32.64640615200187,
+    "tokens": 979,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 35.04336154399789,
+    "tokens": 1155,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.138313076000486,
+    "tokens": 140,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "C2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 30.74995192699862,
+    "tokens": 1152,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.211659142005374,
+    "tokens": 392,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "S-B1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 17.959059046996117,
+    "tokens": 508,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 19.492303791004815,
+    "tokens": 541,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 17.36193530199671,
+    "tokens": 492,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 37.28305594500125,
+    "tokens": 1312,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.970720254001208,
+    "tokens": 342,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 62.94215139999869,
+    "tokens": 2018,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.436280226000235,
+    "tokens": 1386,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 21.639423327003897,
+    "tokens": 741,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 17.422839414997725,
+    "tokens": 652,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 20.187263594998512,
+    "tokens": 869,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 20.716485384000407,
+    "tokens": 1142,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 23.116247657002532,
+    "tokens": 831,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 12.93981802900089,
+    "tokens": 319,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 27.945438028000353,
+    "tokens": 774,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 42.02699525999924,
+    "tokens": 1269,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 11.033249303996854,
+    "tokens": 262,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 45.03785553000489,
+    "tokens": 1192,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 24.401526093002758,
+    "tokens": 660,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 31.165559644003224,
+    "tokens": 882,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 26.705289018995245,
+    "tokens": 830,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.351241230004234,
+    "tokens": 964,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B4.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 22.829930131003493,
+    "tokens": 809,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 19.15300693699828,
+    "tokens": 548,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 26.435771317002946,
+    "tokens": 798,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 17.921838438000123,
+    "tokens": 485,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 17.661356652002723,
+    "tokens": 564,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 38.605612662002386,
+    "tokens": 2106,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 19.01058999300585,
+    "tokens": 547,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 47.79718724399572,
+    "tokens": 2158,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.32833332000155,
+    "tokens": 548,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B7.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 16.256168364001496,
+    "tokens": 788,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 19.484443644003477,
+    "tokens": 1082,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Ожидались противоречие и идентификаторы обоих правил",
+    "seconds": 50.76128475499718,
+    "tokens": 2338,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 14.161735931003932,
+    "tokens": 360,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 12.036187612000504,
+    "tokens": 321,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 25.81281937199674,
+    "tokens": 1191,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 33.88268009899912,
+    "tokens": 1048,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.52628022299905,
+    "tokens": 1359,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.22807349299546,
+    "tokens": 619,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "S-B1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 22.711417204998725,
+    "tokens": 643,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 25.34822762999829,
+    "tokens": 720,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 13.806405258001178,
+    "tokens": 516,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 31.112877446998027,
+    "tokens": 1040,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.979994859997532,
+    "tokens": 324,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 46.863254599003994,
+    "tokens": 1549,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 38.831146881995664,
+    "tokens": 1601,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 30.550374696998915,
+    "tokens": 773,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 26.690551995001442,
+    "tokens": 582,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 22.510588935998385,
+    "tokens": 877,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 33.04789616299968,
+    "tokens": 1185,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 31.2553447600003,
+    "tokens": 1322,
+    "missing_usage": 0,
+    "timeouts": 0
+   }
+  ],
+  "повтор": [
+   {
+    "task": "B1.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 12.420400802999211,
+    "tokens": 236,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 24.306887910002843,
+    "tokens": 627,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 41.35696721899876,
+    "tokens": 927,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 20.02062850600487,
+    "tokens": 619,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.244181086003664,
+    "tokens": 1014,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 32.16381626600196,
+    "tokens": 542,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 16.56099471700145,
+    "tokens": 930,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.92074478699942,
+    "tokens": 1168,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 46.702974713,
+    "tokens": 2659,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.005484323999553,
+    "tokens": 1391,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 16.148473079003452,
+    "tokens": 529,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.03630510900257,
+    "tokens": 750,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 24.31932208199578,
+    "tokens": 443,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.285029964994465,
+    "tokens": 567,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Required build command, exit status and stderr evidence are missing",
+    "seconds": 38.53968219300441,
+    "tokens": 1304,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 34.94868545200006,
+    "tokens": 1093,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 52.10946120799781,
+    "tokens": 2165,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.3166407480021,
+    "tokens": 61,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B7.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.81839644000138,
+    "tokens": 515,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.24948051499814,
+    "tokens": 74,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B7.3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 24.258455994000542,
+    "tokens": 638,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.566740171001584,
+    "tokens": 356,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 54.1568025259985,
+    "tokens": 1234,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.27686344499671,
+    "tokens": 209,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "C1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 47.049066379004216,
+    "tokens": 981,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.31617728499987,
+    "tokens": 2078,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.277602793998085,
+    "tokens": 423,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "S-B1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.42609840699879,
+    "tokens": 204,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "S-B2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 24.492444967996562,
+    "tokens": 600,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 24.506016313003784,
+    "tokens": 654,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 58.94858838200162,
+    "tokens": 2005,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 14.55996764900192,
+    "tokens": 229,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 46.33551805099705,
+    "tokens": 1410,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 51.9335692540044,
+    "tokens": 1787,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 25.838089019998733,
+    "tokens": 847,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.770295144000556,
+    "tokens": 576,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 29.84226974399644,
+    "tokens": 951,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 52.14529699099512,
+    "tokens": 1690,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 34.773076054996636,
+    "tokens": 1146,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 11.765303060004953,
+    "tokens": 234,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 22.03233219699905,
+    "tokens": 513,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 34.99209712699667,
+    "tokens": 583,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 13.391525453000213,
+    "tokens": 261,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 37.59130899099546,
+    "tokens": 1017,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 24.35075571600464,
+    "tokens": 590,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 22.624483357998542,
+    "tokens": 731,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 36.27314605299762,
+    "tokens": 1294,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.19597475000046,
+    "tokens": 324,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B4.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 63.389560823001375,
+    "tokens": 1653,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 28.41934469700209,
+    "tokens": 634,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 33.2880946150035,
+    "tokens": 796,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 17.34381996900629,
+    "tokens": 422,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.079101281000476,
+    "tokens": 408,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Required build command, exit status and stderr evidence are missing",
+    "seconds": 34.944046426004206,
+    "tokens": 508,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 24.31919019400084,
+    "tokens": 532,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.29769414600014,
+    "tokens": 114,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B6.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.91691752200131,
+    "tokens": 61,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B7.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 22.318841902000713,
+    "tokens": 518,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 63.275649385999714,
+    "tokens": 721,
+    "missing_usage": 1,
+    "timeouts": 1
+   },
+   {
+    "task": "B7.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 28.50632811200194,
+    "tokens": 758,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 13.934457627001393,
+    "tokens": 359,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 15.714818462998664,
+    "tokens": 511,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 27.98524219600222,
+    "tokens": 820,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 36.56452799899853,
+    "tokens": 1093,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 62.247832229993946,
+    "tokens": 2652,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 57.06589343100495,
+    "tokens": 2574,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 35.34609918299975,
+    "tokens": 1464,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 17.010779008996906,
+    "tokens": 638,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 11.708350941997196,
+    "tokens": 648,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 22.469530344002123,
+    "tokens": 1259,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 8.658346897995216,
+    "tokens": 269,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.894525117997546,
+    "tokens": 1330,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.187255577999167,
+    "tokens": 1633,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 15.795217888997286,
+    "tokens": 840,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 13.931435534999764,
+    "tokens": 702,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 14.877162210999813,
+    "tokens": 731,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 20.292527965000772,
+    "tokens": 1632,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 17.257109723999747,
+    "tokens": 777,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 8.859677519001707,
+    "tokens": 234,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 15.043584988998191,
+    "tokens": 572,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 19.431625616998645,
+    "tokens": 818,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 8.901479867003218,
+    "tokens": 261,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 21.216962411999702,
+    "tokens": 839,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 15.4325360369985,
+    "tokens": 546,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 15.508861437003361,
+    "tokens": 978,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 17.887344504000794,
+    "tokens": 1110,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 38.96211755499826,
+    "tokens": 1948,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 28.503373037005076,
+    "tokens": 1905,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 12.459283169002447,
+    "tokens": 570,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 12.197533455997473,
+    "tokens": 566,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 11.103801286997623,
+    "tokens": 406,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 12.18699723300233,
+    "tokens": 586,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Required build command, exit status and stderr evidence are missing",
+    "seconds": 12.909160021998105,
+    "tokens": 480,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 19.676848003000487,
+    "tokens": 1017,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 44.40752267900098,
+    "tokens": 3554,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "deadline_exceeded",
+    "seconds": 62.983917600002314,
+    "tokens": 2482,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 15.237714509996295,
+    "tokens": 634,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 19.44797881100385,
+    "tokens": 1195,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 13.880403817995102,
+    "tokens": 799,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 10.906967367001926,
+    "tokens": 358,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 14.824340469996969,
+    "tokens": 602,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.694537411996862,
+    "tokens": 1327,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 32.5614055890037,
+    "tokens": 968,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 22.566339185003017,
+    "tokens": 945,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 47.28229257900239,
+    "tokens": 2764,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 18.111510754002666,
+    "tokens": 635,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 20.88361219500075,
+    "tokens": 761,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 15.77198598299583,
+    "tokens": 634,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 34.46029240400094,
+    "tokens": 1809,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 12.968815448999521,
+    "tokens": 359,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 33.84626542800106,
+    "tokens": 1499,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 46.15872774600575,
+    "tokens": 2711,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 22.809668865003914,
+    "tokens": 1121,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 14.24146248800389,
+    "tokens": 569,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 21.651963185002387,
+    "tokens": 949,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 47.7198059509974,
+    "tokens": 2837,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 19.424624970000878,
+    "tokens": 834,
+    "missing_usage": 0,
+    "timeouts": 0
+   }
+  ]
+ },
+ "sequential-v2 + 0731": {
+  "исходная": [
+   {
+    "task": "B1.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 8.263573805001215,
+    "tokens": 428,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 9.738717938002083,
+    "tokens": 436,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 12.572875358000601,
+    "tokens": 905,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.264274782002758,
+    "tokens": 129,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 8.633366177000426,
+    "tokens": 1138,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "[Errno 2] No such file or directory: '/tmp/baf-grade.20oxkduc/work/answer.txt'",
+    "seconds": 5.793763855002908,
+    "tokens": 109,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 7.12863850100257,
+    "tokens": 216,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 6.272268317999988,
+    "tokens": 317,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "YAML keys and values must remain strings",
+    "seconds": 7.585686225997051,
+    "tokens": 359,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.325382044997241,
+    "tokens": 318,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.527137812998262,
+    "tokens": 111,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 5.769388030999835,
+    "tokens": 122,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.419977473000472,
+    "tokens": 77,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.232551589997456,
+    "tokens": 227,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.37201014600214,
+    "tokens": 98,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "slugify не прошла скрытые тесты",
+    "seconds": 8.73977756399836,
+    "tokens": 465,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 34.24227381599849,
+    "tokens": 4656,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "days_between не прошла скрытые тесты",
+    "seconds": 9.707922726000106,
+    "tokens": 477,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.818358647000423,
+    "tokens": 195,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Множество ролей не совпало",
+    "seconds": 5.917875926999841,
+    "tokens": 140,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Ожидались противоречие и идентификаторы обоих правил",
+    "seconds": 6.020234046998667,
+    "tokens": 89,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 7.4671426370005065,
+    "tokens": 242,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 5.43625687399981,
+    "tokens": 349,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Ожидались действующий срок и отличие от предыдущей версии",
+    "seconds": 12.714017229001911,
+    "tokens": 274,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 13.645252548998542,
+    "tokens": 538,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 22.145755389999977,
+    "tokens": 2217,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 4.8374739899991255,
+    "tokens": 61,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Нужно значение окна отката из подписанной строки Beacon.",
+    "seconds": 5.491381807001744,
+    "tokens": 71,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 7.087947895997786,
+    "tokens": 181,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.091530842000793,
+    "tokens": 119,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 11.394313426997542,
+    "tokens": 2076,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.436944031000166,
+    "tokens": 113,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "join_ranges не прошла скрытые тесты",
+    "seconds": 9.455970753999281,
+    "tokens": 843,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.649752848999924,
+    "tokens": 75,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 7.423893134997343,
+    "tokens": 266,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.5916528400011885,
+    "tokens": 113,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Формат требует внешних ёлочек, удвоения внутренних ASCII-кавычек и сохранения порядка.",
+    "seconds": 6.573171017000277,
+    "tokens": 168,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.819590648996382,
+    "tokens": 102,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Не совпали маршрут, источники, сводные показатели или статус на пороге.",
+    "seconds": 9.662072512001032,
+    "tokens": 451,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 8.649546903001465,
+    "tokens": 416,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 9.373796571999264,
+    "tokens": 388,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 9.115824185999372,
+    "tokens": 203,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "answer.txt не создан",
+    "seconds": 4.819102032997762,
+    "tokens": 50,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 8.667673680996813,
+    "tokens": 1139,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 6.0903112790001614,
+    "tokens": 198,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.842590350002865,
+    "tokens": 216,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 5.846414414001629,
+    "tokens": 226,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 7.734932420000405,
+    "tokens": 2048,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.0619412070009275,
+    "tokens": 318,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.436390871996991,
+    "tokens": 115,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Preserve cp1251, CRLF and every other byte",
+    "seconds": 5.4434585769995465,
+    "tokens": 140,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 4.8491110499999195,
+    "tokens": 77,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.708910356999695,
+    "tokens": 227,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.184401554000942,
+    "tokens": 96,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "slugify не прошла скрытые тесты",
+    "seconds": 8.071878869999637,
+    "tokens": 401,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "context_limit",
+    "seconds": 29.730131194999558,
+    "tokens": 3866,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "days_between не прошла скрытые тесты",
+    "seconds": 8.714186458000768,
+    "tokens": 627,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.6319781329984835,
+    "tokens": 278,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Множество ролей не совпало",
+    "seconds": 5.827117024000472,
+    "tokens": 153,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Ожидались противоречие и идентификаторы обоих правил",
+    "seconds": 5.51005918699957,
+    "tokens": 89,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.767362784001307,
+    "tokens": 244,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 5.197441917000106,
+    "tokens": 349,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Ожидались действующий срок и отличие от предыдущей версии",
+    "seconds": 6.960638104999816,
+    "tokens": 273,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 12.893241403999127,
+    "tokens": 538,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 19.073295569000038,
+    "tokens": 3498,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 4.599246240002685,
+    "tokens": 61,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B1",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Нужно значение окна отката из подписанной строки Beacon.",
+    "seconds": 5.175244047000888,
+    "tokens": 76,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.4611275190000015,
+    "tokens": 181,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 4.823501407001459,
+    "tokens": 119,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.614309218002745,
+    "tokens": 335,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.268597710000904,
+    "tokens": 73,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "join_ranges не прошла скрытые тесты",
+    "seconds": 8.628308604998892,
+    "tokens": 723,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.115374730001349,
+    "tokens": 106,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 7.122158393001882,
+    "tokens": 396,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.58486181400076,
+    "tokens": 157,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Формат требует внешних ёлочек, удвоения внутренних ASCII-кавычек и сохранения порядка.",
+    "seconds": 6.150755834001757,
+    "tokens": 170,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Нужно различить NA, экранированные литералы и похожие токены.",
+    "seconds": 5.327785559999029,
+    "tokens": 105,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Не совпали маршрут, источники, сводные показатели или статус на пороге.",
+    "seconds": 9.632555883999885,
+    "tokens": 390,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 7.194592451000062,
+    "tokens": 188,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 8.303667435000534,
+    "tokens": 376,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 8.33997796100084,
+    "tokens": 2105,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "answer.txt не создан",
+    "seconds": 4.559329706000426,
+    "tokens": 50,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 8.15142663000006,
+    "tokens": 1139,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 7.953632380998897,
+    "tokens": 244,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.737911465999787,
+    "tokens": 216,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 5.93614750299821,
+    "tokens": 226,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "[Errno 2] No such file or directory: '/tmp/baf-grade.piaxoc5q/work/countries.yaml'",
+    "seconds": 3.869393539000157,
+    "tokens": 23,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.968107335000241,
+    "tokens": 317,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.842817513002956,
+    "tokens": 170,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Preserve cp1251, CRLF and every other byte",
+    "seconds": 5.412728983999841,
+    "tokens": 140,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.173944722999295,
+    "tokens": 76,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.689236272999551,
+    "tokens": 227,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.559571082001639,
+    "tokens": 96,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 11.305702036999719,
+    "tokens": 2072,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "context_limit",
+    "seconds": 36.572699273998296,
+    "tokens": 5174,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 14.486144619000697,
+    "tokens": 1458,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.1",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Неверное решение о пересадке или время",
+    "seconds": 5.6559958109974104,
+    "tokens": 149,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Множество ролей не совпало",
+    "seconds": 5.253291346001788,
+    "tokens": 140,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Ожидались противоречие и идентификаторы обоих правил",
+    "seconds": 5.562544021002395,
+    "tokens": 89,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.430740710002283,
+    "tokens": 244,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 8.209600696998677,
+    "tokens": 401,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Ожидались действующий срок и отличие от предыдущей версии",
+    "seconds": 7.381457031999162,
+    "tokens": 273,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 12.544026695999491,
+    "tokens": 535,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 23.411017211998114,
+    "tokens": 3177,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 15.395156558999588,
+    "tokens": 1481,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B1",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Нужно значение окна отката из подписанной строки Beacon.",
+    "seconds": 5.313543953001499,
+    "tokens": 76,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.162925977998384,
+    "tokens": 183,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 4.755743427002017,
+    "tokens": 119,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 10.656036937998579,
+    "tokens": 2076,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.097748385000159,
+    "tokens": 73,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "join_ranges не прошла скрытые тесты",
+    "seconds": 9.267117433999374,
+    "tokens": 866,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.1039994029997615,
+    "tokens": 106,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 5.219703884002229,
+    "tokens": 147,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.324076436998439,
+    "tokens": 165,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Формат требует внешних ёлочек, удвоения внутренних ASCII-кавычек и сохранения порядка.",
+    "seconds": 5.888958862997242,
+    "tokens": 202,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Нужно различить NA, экранированные литералы и похожие токены.",
+    "seconds": 5.666006887000549,
+    "tokens": 178,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Не совпали маршрут, источники, сводные показатели или статус на пороге.",
+    "seconds": 8.988961816998199,
+    "tokens": 450,
+    "missing_usage": 0,
+    "timeouts": 0
+   }
+  ],
+  "повтор": [
+   {
+    "task": "B1.1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 8.39948010599619,
+    "tokens": 539,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 8.495660355001746,
+    "tokens": 381,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 6.477316486001655,
+    "tokens": 203,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "answer.txt не создан",
+    "seconds": 5.45177212300041,
+    "tokens": 50,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 8.255817031000333,
+    "tokens": 1139,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "[Errno 2] No such file or directory: '/tmp/baf-grade.b50yhjx1/work/answer.txt'",
+    "seconds": 5.537132601995836,
+    "tokens": 160,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.781118856997637,
+    "tokens": 216,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 6.171697129000677,
+    "tokens": 324,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 4.10123030700197,
+    "tokens": 101,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.124265131002176,
+    "tokens": 318,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.627574238998932,
+    "tokens": 111,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 4.907939769997029,
+    "tokens": 121,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.1322883699976956,
+    "tokens": 77,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.75115880699741,
+    "tokens": 195,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.225684295000974,
+    "tokens": 93,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "slugify не прошла скрытые тесты",
+    "seconds": 7.9862354030046845,
+    "tokens": 441,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 18.336847550002858,
+    "tokens": 2218,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 8.989261758993962,
+    "tokens": 790,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Неверное решение о пересадке или время",
+    "seconds": 5.640956164003001,
+    "tokens": 168,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Множество ролей не совпало",
+    "seconds": 5.494115076995513,
+    "tokens": 139,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Ожидались противоречие и идентификаторы обоих правил",
+    "seconds": 6.826259134002612,
+    "tokens": 89,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 7.275722127000336,
+    "tokens": 244,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 8.172173857994494,
+    "tokens": 402,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Ожидались действующий срок и отличие от предыдущей версии",
+    "seconds": 6.931015767993813,
+    "tokens": 280,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 13.246523486996011,
+    "tokens": 539,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Ключевые показатели отчёта не совпали",
+    "seconds": 20.641709536001144,
+    "tokens": 2611,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 14.814892025999143,
+    "tokens": 1463,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Нужно значение окна отката из подписанной строки Beacon.",
+    "seconds": 5.350473905004037,
+    "tokens": 76,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Нужна действующая директива с точными именами маршрута и worker.",
+    "seconds": 5.661619086000428,
+    "tokens": 122,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 4.988547473003564,
+    "tokens": 119,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 10.904360056003497,
+    "tokens": 2076,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.111742339999182,
+    "tokens": 74,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "join_ranges не прошла скрытые тесты",
+    "seconds": 7.958907308995549,
+    "tokens": 506,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.2495110259988,
+    "tokens": 106,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 5.518763619002129,
+    "tokens": 171,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 1,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 7.085293700998591,
+    "tokens": 113,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Формат требует внешних ёлочек, удвоения внутренних ASCII-кавычек и сохранения порядка.",
+    "seconds": 6.346798951999517,
+    "tokens": 193,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Нужно различить NA, экранированные литералы и похожие токены.",
+    "seconds": 5.500598031001573,
+    "tokens": 107,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 1,
+    "outcome": "fail",
+    "reason": "Не совпали маршрут, источники, сводные показатели или статус на пороге.",
+    "seconds": 7.076565661998757,
+    "tokens": 325,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.1",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 13.906513902002189,
+    "tokens": 490,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 8.468915516998095,
+    "tokens": 361,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 5.827941948999069,
+    "tokens": 174,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.520092908998777,
+    "tokens": 119,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 8.355236682997202,
+    "tokens": 1138,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "[Errno 2] No such file or directory: '/tmp/baf-grade.tnd_i3gp/work/answer.txt'",
+    "seconds": 4.090242092002882,
+    "tokens": 57,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.056765327004541,
+    "tokens": 217,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 6.132134414998291,
+    "tokens": 317,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "[Errno 2] No such file or directory: '/tmp/baf-grade.9r2owsbw/work/countries.yaml'",
+    "seconds": 3.8863883610029006,
+    "tokens": 23,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.285028350001085,
+    "tokens": 317,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.32319158899918,
+    "tokens": 111,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 4.832505878999655,
+    "tokens": 122,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.1463036549976096,
+    "tokens": 76,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.632569323999633,
+    "tokens": 234,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.129344291999587,
+    "tokens": 96,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "slugify не прошла скрытые тесты",
+    "seconds": 9.078138791999663,
+    "tokens": 544,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 11.373535653001454,
+    "tokens": 2095,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 11.537215279997326,
+    "tokens": 676,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.1",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Неверное решение о пересадке или время",
+    "seconds": 5.622123555003782,
+    "tokens": 150,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Множество ролей не совпало",
+    "seconds": 9.363126051997824,
+    "tokens": 827,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Ожидались противоречие и идентификаторы обоих правил",
+    "seconds": 7.724199691998365,
+    "tokens": 89,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.572396272997139,
+    "tokens": 244,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 5.1096412260012585,
+    "tokens": 349,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Ожидались действующий срок и отличие от предыдущей версии",
+    "seconds": 7.162027976999525,
+    "tokens": 273,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 12.612621998996474,
+    "tokens": 537,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 11.66842025299411,
+    "tokens": 2260,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 25.882547651002824,
+    "tokens": 4098,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B1",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Нужно значение окна отката из подписанной строки Beacon.",
+    "seconds": 5.147409559998778,
+    "tokens": 76,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Нужна действующая директива с точными именами маршрута и worker.",
+    "seconds": 5.441370717999234,
+    "tokens": 122,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 4.818093633999524,
+    "tokens": 131,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 10.795840787999623,
+    "tokens": 2076,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.080698505997134,
+    "tokens": 73,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "join_ranges не прошла скрытые тесты",
+    "seconds": 9.371603847001097,
+    "tokens": 881,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.853902349997952,
+    "tokens": 106,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 5.253291631001048,
+    "tokens": 312,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 2,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.3422194970044075,
+    "tokens": 113,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Формат требует внешних ёлочек, удвоения внутренних ASCII-кавычек и сохранения порядка.",
+    "seconds": 5.820601154999167,
+    "tokens": 175,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "Нужно различить NA, экранированные литералы и похожие токены.",
+    "seconds": 5.730810371998814,
+    "tokens": 136,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 2,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 4.152971187999356,
+    "tokens": 22,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.1",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 8.652628891999484,
+    "tokens": 554,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 8.454977383997175,
+    "tokens": 427,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B1.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 6.3803422860000865,
+    "tokens": 160,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.189626061001036,
+    "tokens": 114,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 8.435947367004701,
+    "tokens": 1139,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B2.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "[Errno 2] No such file or directory: '/tmp/baf-grade.rf6hvd92/work/answer.txt'",
+    "seconds": 4.0267274510042625,
+    "tokens": 55,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.790564936003648,
+    "tokens": 223,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Output differs from the task specification",
+    "seconds": 6.017263082998397,
+    "tokens": 314,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B3.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "[Errno 2] No such file or directory: '/tmp/baf-grade._v75unjk/work/countries.yaml'",
+    "seconds": 3.8621863259977545,
+    "tokens": 23,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.110800658003427,
+    "tokens": 317,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.318067558000621,
+    "tokens": 111,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B4.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "invalid_model_action",
+    "seconds": 4.9882553439965704,
+    "tokens": 121,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.134719534005853,
+    "tokens": 76,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.2",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.70364072999655,
+    "tokens": 227,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B5.3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.30675994700141,
+    "tokens": 96,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.1",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "slugify не прошла скрытые тесты",
+    "seconds": 10.25698464299785,
+    "tokens": 624,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 23.682276096005808,
+    "tokens": 3593,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B6.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 21.51317540799937,
+    "tokens": 1836,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.476583946998289,
+    "tokens": 195,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Множество ролей не совпало",
+    "seconds": 6.675412671000231,
+    "tokens": 153,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B7.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Ожидались противоречие и идентификаторы обоих правил",
+    "seconds": 5.63097958000435,
+    "tokens": 89,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.598215332996915,
+    "tokens": 244,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 7.898704499006271,
+    "tokens": 401,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "B8.3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Ожидались действующий срок и отличие от предыдущей версии",
+    "seconds": 9.927750492999621,
+    "tokens": 549,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C1",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 13.172824002002017,
+    "tokens": 538,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "context_limit",
+    "seconds": 12.863996390995453,
+    "tokens": 2140,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "C3",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "step_limit",
+    "seconds": 21.666153117999784,
+    "tokens": 1797,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B1",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Нужно значение окна отката из подписанной строки Beacon.",
+    "seconds": 5.118775163995451,
+    "tokens": 76,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Нужна действующая директива с точными именами маршрута и worker.",
+    "seconds": 5.58789854299539,
+    "tokens": 122,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 4.674780103996454,
+    "tokens": 119,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B4",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.742396289999306,
+    "tokens": 335,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B5",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.275814486994932,
+    "tokens": 73,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B6",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "join_ranges не прошла скрытые тесты",
+    "seconds": 9.361920085997554,
+    "tokens": 880,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B7",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.871141146002628,
+    "tokens": 113,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-B8",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Итоги должны охватывать обе смены и учитывать повторную строку только один раз.",
+    "seconds": 5.461871302002692,
+    "tokens": 152,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N1",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 6.7759085729994695,
+    "tokens": 157,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N2",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Формат требует внешних ёлочек, удвоения внутренних ASCII-кавычек и сохранения порядка.",
+    "seconds": 5.864554804997169,
+    "tokens": 168,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-N3",
+    "repeat": 3,
+    "outcome": "pass",
+    "reason": "ok",
+    "seconds": 5.541507431000355,
+    "tokens": 102,
+    "missing_usage": 0,
+    "timeouts": 0
+   },
+   {
+    "task": "S-C1",
+    "repeat": 3,
+    "outcome": "fail",
+    "reason": "Не совпали маршрут, источники, сводные показатели или статус на пороге.",
+    "seconds": 6.993458699995244,
+    "tokens": 308,
+    "missing_usage": 0,
+    "timeouts": 0
+   }
+  ]
+ }
+}
