@@ -1,15 +1,52 @@
 """Reproduce the two full three-pair matrices using the published attempt records."""
+import argparse
 from collections import Counter
 import json
 from pathlib import Path
 from statistics import median
 
-from checkpoint3_matrix import group
+from checkpoint3_matrix import group, load, series
 
 EVIDENCE = Path(__file__).resolve().parents[1] / 'docs/checkpoint3-evidence'
 
 
+def export_attempts(roots):
+    published = {}
+    for harness, model in [('sequential-v2', '1017'), ('smolagents-v2', '1017'), ('sequential-v2', '0731')]:
+        batches = {}
+        published[f'{harness} + {model}'] = batches
+        for label, (paired_root, single_root) in zip(('исходная', 'повтор'), (roots[:2], roots[2:])):
+            paired = model == '1017'
+            folder = paired_root / harness if paired else single_root
+            identity = load(folder / 'identity.json')
+            if identity['harness'] != harness or not identity['model'].endswith('-' + model):
+                raise ValueError(f'Unexpected model or harness at {folder}')
+            manifest = load(paired_root / 'paired-progress.json') if paired else None
+            rows = []
+            batches[label] = rows
+            for (task, repeat), (_, tokens, seconds, missing) in series(folder, manifest).items():
+                case = folder / f'{repeat:02d}-{task}'
+                summary = load(case / 'summary.json')
+                grade = load(case / 'grade.json')
+                stages = summary['stages']
+                if (summary['identity'] != identity or summary['status'] != grade['outcome']
+                        or stages['cleanup']['status'] != 'passed' or stages['attempt'].get('close') != 'confirmed'):
+                    raise ValueError(f'Inconsistent evidence at {case}')
+                responses = load(case / 'responses.json')
+                timeouts = sum(r.get('request_error') == 'TimeoutError' for r in responses)
+                rows.append(dict(task=task, repeat=repeat, outcome=grade['outcome'], reason=grade['reason'],
+                                 seconds=seconds, tokens=tokens, missing_usage=missing, timeouts=timeouts))
+    print(json.dumps(published, ensure_ascii=False, indent=1))
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--export-inputs', type=Path, nargs=4,
+                        metavar=('ORIG_1017', 'ORIG_0731', 'REPEAT_1017', 'REPEAT_0731'),
+                        help='Reconstruct the compact JSON from four complete result directories')
+    args = parser.parse_args()
+    if args.export_inputs:
+        return export_attempts(args.export_inputs)
     data = json.loads((EVIDENCE / 'final-attempts.json').read_text())
     protocol = json.loads((EVIDENCE / 'deepseek-protocol.json').read_text())
     expected = {(task, rep) for task in protocol['tasks'] for rep in range(1, protocol['repeats'] + 1)}

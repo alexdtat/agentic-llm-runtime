@@ -15,6 +15,14 @@ python3 prototypes/mounted-runtime/measure.py --saved docs/checkpoint2-evidence/
 
 Последняя команда пересчитывает медиану и p95 из [сырых замеров](docs/checkpoint2-evidence/measurements.json) и сверяет их с отчётом. Для **новых** измерений тем же протоколом из корня выполните `python3 prototypes/mounted-runtime/measure.py --repeats 12`. Нужен подготовленный однохостовый [стенд ЧП2](prototypes/mounted-runtime/README.md) с cgroup v2, UID 1000, готовыми диагностическими образами, Docker, FUSE и действующим разрешением sudo. Новая серия создаёт отдельный каталог в `results/`. [Условия модели и результаты по попыткам](docs/checkpoint3-evidence/deepseek-attempts.json) · [Протокол серии](docs/checkpoint3-evidence/deepseek-protocol.json)
 
+Для **новой серии БАФ** (39 задач × 3 повтора × 3 пары) используйте полный Git-клон и активируйте Python-окружение стенда. Команда `bash scripts/reproduce-defense.sh --verify` без ключа и запросов к моделям восстанавливает измеренную версию в отдельном каталоге `results/`, сверяет хеши среды и набора задач, порядок задач и повторов. Для запуска на подготовленном Linux-стенде с Docker, FUSE, UID 1000, sudo, историческими образами `course-feasibility:2026-11-06` и `agentic-sandbox:cpu-v1`, PyYAML 6.0.3 и [зависимостями харнессов](track_a/harness-requirements.txt) экспортируйте `COURSE_LITELLM_KEY` с доступом к обеим моделям и выполните `bash scripts/reproduce-defense.sh --run`. Команда запускает 351 попытку с лимитом 2048 выходных токенов на вызов. Для независимого повтора запустите её ещё раз. Каждая серия получает собственный каталог с протоколами попыток и оценками. [Подготовка стенда](prototypes/mounted-runtime/README.md)
+
+Из сырых каталогов двух завершённых серий файл опубликованных данных собирается командой ниже. В качестве `FIRST` и `REPEAT` укажите каталоги, напечатанные скриптом запуска.
+
+```bash
+python3 scripts/final_matrix.py --export-inputs "$FIRST/1017" "$FIRST/0731-sequential-v2" "$REPEAT/1017" "$REPEAT/0731-sequential-v2"
+```
+
 ## ЧП3 · проверка из чистого клона
 
 Из корня проекта выполните `make matrix-final`. Нужны Make и Python 3. Команда восстановит из сохранённых попыток DeepSeek таблицу по каждой БАФ, итоги по трём повторам и сводку по обеим сериям. Ключ модели и каталог сырых результатов не требуются. [Данные всех 702 попыток](docs/checkpoint3-evidence/final-attempts.json) · [Протокол и результаты](docs/checkpoint-3.md#итоговое-парное-сравнение-deepseek)
