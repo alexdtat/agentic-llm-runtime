@@ -2,7 +2,7 @@
 
 ## Финальная защита
 
-[Слайды PDF](docs/defense.pdf) · [PowerPoint с заметками](docs/defense.pptx) · [Матрица БАФ](docs/checkpoint3-evidence/final-matrix.md) · [Отчёт и разбор ошибок](docs/checkpoint-3.md) · [Выбор пары](track_a/docs/adr/0006-harness-pair.md) · [Двухмашинное демо](#сервер-и-клиент-с-настоящим-work) · [Трасса демо](docs/checkpoint3-evidence/mounted-compose-vm.jsonl) · [Результаты CI](docs/checkpoint3-evidence/offline-ci-summary.log)
+[Слайды PDF](docs/defense.pdf) · [PowerPoint с заметками](docs/defense.pptx) · [Схема архитектуры](docs/defense-architecture.svg) · [Матрица БАФ](docs/checkpoint3-evidence/final-matrix.md) · [Отчёт и разбор ошибок](docs/checkpoint-3.md) · [Выбор пары](track_a/docs/adr/0006-harness-pair.md) · [Двухмашинное демо](#сервер-и-клиент-с-настоящим-work) · [Трасса демо](docs/checkpoint3-evidence/mounted-compose-vm.jsonl) · [Результаты CI](docs/checkpoint3-evidence/offline-ci-summary.log)
 
 Из корня клона команды ниже воспроизводят таблицы по сохранённым данным без ключей модели и GPU:
 
